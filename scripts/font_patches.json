@@ -1,0 +1,26 @@
+{
+  "krutidev_family": {
+    "pre_replace": {
+      "pkS": "\ue001"
+    },
+    "post_replace": {
+      "\ue001": "चौ",
+      "μ": "—"
+    }
+  },
+  "walkman": {
+    "pre_replace": {
+      "pkS": "\ue001"
+    },
+    "post_replace": {
+      "\ue001": "चौ",
+      "μ": "—"
+    }
+  },
+  "shreelipi": {
+    "pre_replace": {},
+    "post_replace": {
+      "μ": "—"
+    }
+  }
+}

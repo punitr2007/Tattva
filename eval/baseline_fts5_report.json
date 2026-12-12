@@ -1,0 +1,114 @@
+{
+  "metrics": {
+    "ALL": {
+      "queries": 30,
+      "hit@5": 0.733,
+      "hit@10": 0.8,
+      "mrr@10": 0.483,
+      "avg_ms": 30.2
+    },
+    "hi": {
+      "queries": 17,
+      "hit@5": 0.765,
+      "hit@10": 0.765,
+      "mrr@10": 0.414,
+      "avg_ms": 27.4
+    },
+    "hinglish": {
+      "queries": 10,
+      "hit@5": 0.7,
+      "hit@10": 0.9,
+      "mrr@10": 0.545,
+      "avg_ms": 38.4
+    },
+    "en": {
+      "queries": 3,
+      "hit@5": 0.667,
+      "hit@10": 0.667,
+      "mrr@10": 0.667,
+      "avg_ms": 18.3
+    }
+  },
+  "misses": [
+    {
+      "id": "q04",
+      "lang": "hinglish",
+      "query": "drishti yog aur shabd yog",
+      "top3": [
+        "maharshi_mehi_abhinandan_granth",
+        "mahrshi_santsevi_books_maharshi_santsevi_pravachan_piyush_part_ii",
+        "mahrshi_santsevi_books_maharshi_santsevi_pravachan_piyush_part_ii"
+      ]
+    },
+    {
+      "id": "q07",
+      "lang": "en",
+      "query": "What is liberation or moksha?",
+      "top3": [
+        "ved_darshan_yog",
+        "maharshi_harinandan_books_purn_sukh_ka_rahasya",
+        "maharshi_harinandan_books_anta_mati_so_gati"
+      ]
+    },
+    {
+      "id": "q08",
+      "lang": "hi",
+      "query": "सत्संग की महिमा",
+      "top3": [
+        "mahrshi_santsevi_books_maharshi_santsevi_pravachan_piyush_part_ii",
+        "other_books_shahi_bhajnawali_satik",
+        "mahrshi_santsevi_books_maharshi_santsevi_pravachan_piyush_part_i"
+      ]
+    },
+    {
+      "id": "q13",
+      "lang": "hinglish",
+      "query": "kabir sahab ke updesh",
+      "top3": [
+        "essence_of_gita_yog_shri_gita_yoga_prakash",
+        "swami_kamlananda_books_13_know_thyself",
+        "philosophy_of_liberation_moksha_darshan"
+      ]
+    },
+    {
+      "id": "q19",
+      "lang": "hinglish",
+      "query": "guru bhakti bina nahi nistar",
+      "top3": [
+        "mahrshi_santsevi_books_maharshi_santsevi_pravachan_piyush_part_ii",
+        "santwani_satik",
+        "swami_kamlananda_books_11_maharshi_mehi_ke_sir_par_saat_jataayen"
+      ]
+    },
+    {
+      "id": "q20",
+      "lang": "hi",
+      "query": "अंत मति सो गति",
+      "top3": [
+        "swami_swaroopananda_books_divya_dharmopdesh",
+        "santwani_satik",
+        "other_books_brahmrshi_sant_bishnukant_bhajnawali"
+      ]
+    },
+    {
+      "id": "q27",
+      "lang": "hi",
+      "query": "वेद दर्शन योग",
+      "top3": [
+        "mahrshi_santsevi_books_maharshi_santsevi_pravachan_piyush_part_i",
+        "maharshi_harinandan_books_maharshi_harinandan_avinandan_granth",
+        "maharshi_harinandan_books_anter_ajab_bilas"
+      ]
+    },
+    {
+      "id": "q30",
+      "lang": "hi",
+      "query": "जीवात्मा और परमात्मा का भेद",
+      "top3": [
+        "swami_kamlananda_books_09_maharshi_mehi_santmat_siddhant_satik",
+        "maharshi_harinandan_books_purn_sukh_ka_rahasya",
+        "maharshi_harinandan_books_purn_sukh_ka_rahasya"
+      ]
+    }
+  ]
+}

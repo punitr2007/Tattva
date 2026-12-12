@@ -1,0 +1,57 @@
+{
+  "total_records": 6851,
+  "schema_errors": 0,
+  "duplicate_ids": 88,
+  "empty_records": 0,
+  "garbled_hindi_records": 6,
+  "sample_schema_errors": [],
+  "sample_garbled": [
+    {
+      "record_id": "maharshi_harinandan_books_maharshi_harinandan_avinandan_granth__sec_0683",
+      "deva_ratio": 0.017,
+      "book": "maharshi_harinandan_books_maharshi_harinandan_avinandan_granth"
+    },
+    {
+      "record_id": "maharshi_harinandan_books_maharshi_harinandan_avinandan_granth__sec_0684",
+      "deva_ratio": 0.014,
+      "book": "maharshi_harinandan_books_maharshi_harinandan_avinandan_granth"
+    },
+    {
+      "record_id": "maharshi_harinandan_books_maharshi_harinandan_avinandan_granth__sec_0685",
+      "deva_ratio": 0.0,
+      "book": "maharshi_harinandan_books_maharshi_harinandan_avinandan_granth"
+    },
+    {
+      "record_id": "maharshi_harinandan_books_maharshi_harinandan_avinandan_granth__sec_0686",
+      "deva_ratio": 0.006,
+      "book": "maharshi_harinandan_books_maharshi_harinandan_avinandan_granth"
+    },
+    {
+      "record_id": "maharshi_mehi_abhinandan_granth__sec_0275",
+      "deva_ratio": 0.058,
+      "book": "maharshi_mehi_abhinandan_granth"
+    },
+    {
+      "record_id": "maharshi_mehi_abhinandan_granth__sec_0276",
+      "deva_ratio": 0.0,
+      "book": "maharshi_mehi_abhinandan_granth"
+    }
+  ],
+  "duplicate_id_list": [
+    "satsang_sudha_bhag_3__sec_0001",
+    "satsang_sudha_bhag_3__sec_0002",
+    "satsang_sudha_bhag_3__sec_0003",
+    "satsang_sudha_bhag_3__sec_0004",
+    "satsang_sudha_bhag_3__sec_0005",
+    "satsang_sudha_bhag_3__sec_0006",
+    "satsang_sudha_bhag_3__sec_0007",
+    "satsang_sudha_bhag_3__sec_0008",
+    "satsang_sudha_bhag_3__sec_0009",
+    "satsang_sudha_bhag_3__sec_0010",
+    "satsang_sudha_bhag_3__sec_0011",
+    "satsang_sudha_bhag_3__sec_0012",
+    "satsang_sudha_bhag_3__sec_0013",
+    "satsang_sudha_bhag_3__sec_0014",
+    "satsang_sudha_bhag_3__sec_0015"
+  ]
+}

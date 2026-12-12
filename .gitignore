@@ -1,0 +1,14 @@
+.venv/
+.env
+.telegram_chat_id
+current_tunnel_url.txt
+tattva.db
+tattva.db-wal
+tattva.db-shm
+MMD_Books/
+extracted_pages/
+readable_pdfs/
+structured_records/
+__pycache__/
+*.pyc
+*.log

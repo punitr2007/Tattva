@@ -1,0 +1,15 @@
+{
+  "archaic_and_variant_queries": [
+    {"id": "v01", "query": "पुर्ष", "expect_min_hits": 1},
+    {"id": "v02", "query": "पुरुष", "expect_min_hits": 1},
+    {"id": "v03", "query": "सतसंग", "expect_min_hits": 1},
+    {"id": "v04", "query": "सत्संग", "expect_min_hits": 1},
+    {"id": "v05", "query": "विन्दु", "expect_min_hits": 1}
+  ],
+  "unanswerable_refusal_queries": [
+    {"id": "u01", "query": "kubernetes pod autoscaling yaml"},
+    {"id": "u02", "query": "bitcoin blockchain ethereum solidity"},
+    {"id": "u03", "query": "dal makhani butter paneer recipe"},
+    {"id": "u04", "query": "postgresql vaccuum autovacuum tuning"}
+  ]
+}

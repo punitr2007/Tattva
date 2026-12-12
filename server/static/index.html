@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="hi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tattva — सन्तमत ग्रन्थ संवाद एवं शोध</title>
+  <style>
+    :root[data-theme="dark"] {
+      --bg: #0d1017; --surface: #151923; --surface-2: #1c2230; --border: #283044;
+      --text: #eef1f8; --muted: #98a2b3; --accent: #f59e0b; --accent-soft: #f59e0b22;
+      --verse-bg: #1a1f2d; --comm-bg: #131722; --ai-bg: #10241f; --ai-border: #1e4d41;
+      --blue: #60a5fa; --blue-soft: #3b82f622; --green: #34d399; --green-soft: #10b98122;
+      --user-bg: #232b3e;
+    }
+    :root[data-theme="parchment"] {
+      --bg: #f6f1e7; --surface: #fffdf8; --surface-2: #f1eadc; --border: #dfd3bd;
+      --text: #261e16; --muted: #6f6254; --accent: #b45309; --accent-soft: #d977061f;
+      --verse-bg: #fbf6ec; --comm-bg: #f8f3e8; --ai-bg: #eef7f2; --ai-border: #b6dec9;
+      --blue: #1d4ed8; --blue-soft: #2563eb1a; --green: #047857; --green-soft: #10b9811f;
+      --user-bg: #ede3d2;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      display: flex; flex-direction: column;
+      font-family: system-ui, -apple-system, "Noto Sans Devanagari", sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.6;
+    }
+    header {
+      padding: 12px 18px; border-bottom: 1px solid var(--border); background: var(--surface);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      position: sticky; top: 0; z-index: 20;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-mark {
+      width: 32px; height: 32px; border-radius: 8px; background: var(--accent); color: #111;
+      display: grid; place-items: center; font-weight: 800; font-size: 1.05rem;
+    }
+    .brand h1 { margin: 0; font-size: 1.05rem; letter-spacing: 0.01em; }
+    .brand small { display: block; font-size: 0.74rem; color: var(--muted); }
+    .hdr-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pill-stat {
+      font-size: 0.76rem; color: var(--muted); background: var(--surface-2);
+      border: 1px solid var(--border); padding: 4px 10px; border-radius: 999px;
+    }
+    button.icon-btn {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 6px 10px; font-size: 0.82rem; cursor: pointer;
+    }
+    button.icon-btn:hover { border-color: var(--accent); }
+
+    .layout {
+      flex: 1; display: flex; flex-direction: column; max-width: 960px; width: 100%;
+      margin: 0 auto; padding: 12px 14px 18px; overflow: hidden;
+    }
+    .filters-bar {
+      display: grid; grid-template-columns: 1fr 1fr auto auto; gap: 8px; margin-bottom: 12px;
+    }
+    @media (max-width: 720px) { .filters-bar { grid-template-columns: 1fr 1fr; } }
+    select, input[type="text"] {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 10px; font-size: 0.88rem; min-width: 0;
+    }
+    label.toggle {
+      display: flex; align-items: center; gap: 6px; font-size: 0.82rem; color: var(--muted);
+      background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px;
+      cursor: pointer; white-space: nowrap;
+    }
+
+    #chatFeed {
+      flex: 1; overflow-y: auto; padding-right: 4px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .welcome {
+      background: var(--surface); border: 1px dashed var(--border); border-radius: 12px;
+      padding: 18px; text-align: center; margin: 12px 0;
+    }
+    .welcome h2 { margin: 0 0 6px; font-size: 1.08rem; color: var(--accent); }
+    .welcome p { margin: 0 0 14px; font-size: 0.88rem; color: var(--muted); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .chip {
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      padding: 6px 12px; border-radius: 999px; font-size: 0.82rem; cursor: pointer;
+    }
+    .chip:hover { border-color: var(--accent); color: var(--accent); }
+
+    .msg-user {
+      align-self: flex-end; max-width: 82%; background: var(--user-bg);
+      border: 1px solid var(--border); padding: 10px 14px; border-radius: 14px 14px 4px 14px;
+      font-size: 0.95rem;
+    }
+    .msg-assistant { display: flex; flex-direction: column; gap: 10px; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px 16px; transition: border-color 0.2s;
+    }
+    .card.highlight { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+    .ai-card { background: var(--ai-bg); border-color: var(--ai-border); }
+
+    .badge {
+      display: inline-block; font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+      padding: 2px 8px; border-radius: 999px; margin-bottom: 6px; letter-spacing: 0.04em;
+    }
+    .badge-ai { background: var(--green-soft); color: var(--green); }
+    .badge-verse { background: var(--accent-soft); color: var(--accent); }
+    .badge-comm { background: var(--blue-soft); color: var(--blue); }
+
+    .cite-hdr {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
+      flex-wrap: wrap; font-size: 0.83rem; color: var(--muted); margin-bottom: 8px;
+    }
+    .cite-hdr strong { color: var(--text); font-size: 0.92rem; }
+    .cite-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .cite-pill {
+      font-size: 0.74rem; padding: 2px 8px; border-radius: 6px; cursor: pointer;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--accent);
+    }
+
+    .verse-box {
+      background: var(--verse-bg); padding: 11px 13px; border-left: 3px solid var(--accent);
+      border-radius: 6px; white-space: pre-wrap; margin-bottom: 10px;
+      font-family: "Noto Serif Devanagari", Georgia, serif; font-size: 1rem;
+    }
+    .comm-box {
+      background: var(--comm-bg); padding: 10px 12px; border-left: 3px solid var(--blue);
+      border-radius: 6px; white-space: pre-wrap; font-size: 0.92rem;
+    }
+    .gloss-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+    .gloss-chip {
+      font-size: 0.78rem; background: var(--surface-2); border: 1px solid var(--border);
+      padding: 2px 8px; border-radius: 6px;
+    }
+    .card-footer {
+      display: flex; justify-content: space-between; align-items: center; margin-top: 8px;
+      font-size: 0.76rem; color: var(--muted);
+    }
+
+    .composer {
+      display: flex; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border);
+    }
+    .composer input { flex: 1; padding: 11px 14px; font-size: 0.96rem; }
+    button.primary {
+      background: var(--accent); color: #111; font-weight: 700; border: none;
+      border-radius: 8px; padding: 0 18px; cursor: pointer; font-size: 0.94rem;
+    }
+    button.primary:disabled { opacity: 0.6; cursor: wait; }
+
+    /* Context Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.65); display: none;
+      align-items: center; justify-content: center; padding: 16px; z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      max-width: 760px; width: 100%; max-height: 82vh; display: flex; flex-direction: column;
+    }
+    .modal-hdr {
+      padding: 12px 16px; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .modal-body { padding: 14px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-mark">त</div>
+      <div>
+        <h1>Tattva — सन्तमत ग्रन्थ संवाद एवं शोध</h1>
+        <small id="subStatus">Grounded Scripture RAG · Zero-Hallucination Citations</small>
+      </div>
+    </div>
+    <div class="hdr-actions">
+      <span class="pill-stat" id="stats">Loading index...</span>
+      <button class="icon-btn" onclick="openGlossary()">शब्दार्थ Glossary</button>
+      <button class="icon-btn" onclick="toggleTheme()" id="themeBtn">Parchment Mode</button>
+      <button class="icon-btn" onclick="clearChat()">Clear</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <div class="filters-bar">
+      <select id="bookFilter"><option value="">All Books (Primary Editions)</option></select>
+      <select id="commFilter"><option value="">All Authors / Commentators</option></select>
+      <select id="topK">
+        <option value="4">Top 4</option>
+        <option value="6" selected>Top 6</option>
+        <option value="10">Top 10</option>
+      </select>
+      <label class="toggle"><input type="checkbox" id="useLlm" checked /> Local AI</label>
+    </div>
+
+    <div id="chatFeed">
+      <div class="welcome" id="welcomeBox">
+        <h2>Ask in Hindi, English, or Hinglish</h2>
+        <p>Every answer separates <strong>[AI Explanation]</strong> from verbatim <strong>[Verse]</strong> and <strong>[Book Commentary]</strong> anchored to printed page numbers.</p>
+        <div class="chips">
+          <button class="chip" onclick="askSample('नादानुसंधान क्या है?')">नादानुसंधान क्या है?</button>
+          <button class="chip" onclick="askSample('ईश्वर का स्वरूप क्या है?')">ईश्वर का स्वरूप क्या है?</button>
+          <button class="chip" onclick="askSample('dhyan aur bindu dhyan ki vidhi')">dhyan aur bindu dhyan ki vidhi</button>
+          <button class="chip" onclick="askSample('What is Surat Shabd Yoga in Moksha Darshan?')">Surat Shabd Yoga (English)</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="composer">
+      <input id="queryInput" type="text" placeholder="Ask a question or search a verse, term, or hymn..." />
+      <button class="primary" id="askBtn" onclick="runQuery()">Ask</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this) closeModal()">
+    <div class="modal">
+      <div class="modal-hdr">
+        <strong id="modalTitle">Context</strong>
+        <button class="icon-btn" onclick="closeModal()">Close</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const chatFeed = document.getElementById('chatFeed');
+    let msgCounter = 0;
+
+    function esc(s) {
+      return (s || '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    }
+
+    function applyTheme(t) {
+      document.documentElement.setAttribute('data-theme', t);
+      localStorage.setItem('tattva_theme', t);
+      document.getElementById('themeBtn').textContent = t === 'dark' ? 'Parchment Mode' : 'Dark Mode';
+    }
+    function toggleTheme() {
+      const cur = document.documentElement.getAttribute('data-theme');
+      applyTheme(cur === 'dark' ? 'parchment' : 'dark');
+    }
+    applyTheme(localStorage.getItem('tattva_theme') || 'dark');
+
+    async function loadInit() {
+      const [fRes, hRes] = await Promise.all([fetch('/api/filters'), fetch('/api/health')]);
+      const filters = await fRes.json();
+      const health = await hRes.json();
+      document.getElementById('stats').textContent = `${health.total_records} passages · ${health.glossary_terms} terms`;
+      if (health.tunnel_url) {
+        document.getElementById('subStatus').textContent = `Tunnel: ${health.tunnel_url}`;
+      }
+      const bf = document.getElementById('bookFilter');
+      filters.books.forEach(b => {
+        const o = document.createElement('option');
+        o.value = b.book_id; o.textContent = b.book_title; bf.appendChild(o);
+      });
+      const cf = document.getElementById('commFilter');
+      filters.commentators.forEach(c => {
+        const o = document.createElement('option');
+        o.value = c; o.textContent = c; cf.appendChild(o);
+      });
+    }
+
+    function askSample(text) {
+      document.getElementById('queryInput').value = text;
+      runQuery();
+    }
+
+    function clearChat() {
+      chatFeed.querySelectorAll('.msg-user, .msg-assistant').forEach(el => el.remove());
+      document.getElementById('welcomeBox').style.display = 'block';
+    }
+
+    function jumpToCard(domId) {
+      const el = document.getElementById(domId);
+      if (!el) return;
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el.classList.add('highlight');
+      setTimeout(() => el.classList.remove('highlight'), 1800);
+    }
+
+    async function showContext(recordId) {
+      document.getElementById('modalTitle').textContent = `Surrounding Context · ${recordId}`;
+      const body = document.getElementById('modalBody');
+      body.innerHTML = 'Loading adjacent passages...';
+      document.getElementById('modalBackdrop').classList.add('open');
+      const res = await fetch(`/api/context/${encodeURIComponent(recordId)}?window=2`);
+      const data = await res.json();
+      body.innerHTML = (data.neighbors || []).map(n => {
+        const isTarget = n.record_id === data.target_id;
+        const pages = (n.printed_pages || []).join(', ');
+        return `<div class="card ${isTarget ? 'highlight' : ''}">
+          <div class="cite-hdr"><strong>${esc(n.book_title)}</strong><span>pp. ${esc(pages)} · <code>${esc(n.record_id)}</code></span></div>
+          ${n.verse_text ? `<div class="verse-box">${esc(n.verse_text)}</div>` : ''}
+          ${n.commentary ? `<div class="comm-box">${esc(n.commentary)}</div>` : ''}
+        </div>`;
+      }).join('');
+    }
+
+    async function openGlossary() {
+      document.getElementById('modalTitle').textContent = 'शब्दार्थ (Glossary Lexicon)';
+      const body = document.getElementById('modalBody');
+      body.innerHTML = `
+        <div style="display:flex;gap:8px;">
+          <input id="glossQuery" type="text" placeholder="Type Hindi word (e.g. सुरत, शब्द, जप)..." style="flex:1;" />
+          <button class="primary" onclick="searchGlossary()">Lookup</button>
+        </div>
+        <div id="glossResults" style="margin-top:8px;font-size:0.9rem;color:var(--muted);">Enter a term to view meanings extracted from the books.</div>
+      `;
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+
+    async function searchGlossary() {
+      const q = document.getElementById('glossQuery').value.trim();
+      if (!q) return;
+      const res = await fetch(`/api/glossary?q=${encodeURIComponent(q)}`);
+      const items = await res.json();
+      const box = document.getElementById('glossResults');
+      box.innerHTML = items.length
+        ? items.map(i => `<div class="card"><strong>${esc(i.term)}</strong>: ${esc((i.meanings || []).join(' ; '))}</div>`).join('')
+        : 'No matching glossary entries found.';
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.remove('open');
+    }
+
+    async function runQuery() {
+      const input = document.getElementById('queryInput');
+      const q = input.value.trim();
+      if (!q) return;
+      document.getElementById('welcomeBox').style.display = 'none';
+
+      const uBubble = document.createElement('div');
+      uBubble.className = 'msg-user';
+      uBubble.textContent = q;
+      chatFeed.appendChild(uBubble);
+      input.value = '';
+
+      const aWrap = document.createElement('div');
+      aWrap.className = 'msg-assistant';
+      aWrap.innerHTML = '<div class="card">Searching scripture index...</div>';
+      chatFeed.appendChild(aWrap);
+      chatFeed.scrollTop = chatFeed.scrollHeight;
+
+      const btn = document.getElementById('askBtn');
+      btn.disabled = true;
+
+      try {
+        const res = await fetch('/api/query', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({
+            query: q,
+            top_k: parseInt(document.getElementById('topK').value, 10),
+            use_llm: document.getElementById('useLlm').checked,
+            book_id: document.getElementById('bookFilter').value || null,
+            commentator: document.getElementById('commFilter').value || null,
+          })
+        });
+        const data = await res.json();
+        const turnId = ++msgCounter;
+        let html = '';
+
+        if (data.ai_explanation) {
+          const pills = (data.citations || []).map(c =>
+            `<span class="cite-pill" onclick="jumpToCard('card_${turnId}_${esc(c.record_id)}')">${esc(c.book_title)} · pp. ${esc((c.printed_pages||[]).slice(0,3).join(','))}</span>`
+          ).join('');
+          html += `<div class="card ai-card">
+            <span class="badge badge-ai">[AI Explanation]</span>
+            <div>${esc(data.ai_explanation)}</div>
+            ${pills ? `<div class="cite-pills">${pills}</div>` : ''}
+          </div>`;
+        }
+
+        (data.citations || []).forEach(c => {
+          const pages = (c.printed_pages || []).slice(0, 5).join(', ');
+          const glossEntries = Object.entries(c.glossary || {}).slice(0, 8);
+          html += `<div class="card" id="card_${turnId}_${esc(c.record_id)}">
+            <div class="cite-hdr">
+              <div><strong>${esc(c.book_title)}</strong> · ${esc(c.commentator)}</div>
+              <div>pp. ${esc(pages)} · <code>${esc(c.record_id)}</code></div>
+            </div>
+            ${c.verse_text ? `<span class="badge badge-verse">[Verse]</span><div class="verse-box">${esc(c.verse_text)}</div>` : ''}
+            ${glossEntries.length ? `<div class="gloss-row">${glossEntries.map(([k,v]) => `<span class="gloss-chip"><strong>${esc(k)}</strong>: ${esc(v)}</span>`).join('')}</div>` : ''}
+            ${c.commentary ? `<span class="badge badge-comm">[Book Commentary]</span><div class="comm-box">${esc(c.commentary)}</div>` : ''}
+            <div class="card-footer">
+              <span>Source: ${esc(c.source_file)}</span>
+              <button class="icon-btn" onclick="showContext('${esc(c.record_id)}')">Read Surrounding Context</button>
+            </div>
+          </div>`;
+        });
+
+        aWrap.innerHTML = html || '<div class="card">No matching records found. Try Hindi keywords or a broader term.</div>';
+        chatFeed.scrollTop = chatFeed.scrollHeight;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    document.getElementById('queryInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter') runQuery();
+    });
+    loadInit();
+  </script>
+</body>
+</html>

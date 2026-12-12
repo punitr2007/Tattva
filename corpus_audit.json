@@ -1,0 +1,1273 @@
+[
+  {
+    "file": "Essence of Gita Yog (SHRI GITA- YOGA PRAKASH).pdf",
+    "pages": 65,
+    "page_size": "595 x 842 pts (A4)",
+    "chars_p1_3": 4330,
+    "font_profiles": [
+      "KrutiDev",
+      "Other",
+      "Standard/Unicode",
+      "Symbol/Border",
+      "WalkmanChanakya"
+    ],
+    "fonts": [
+      "Arial-BoldItalicMT",
+      "Arial-BoldMT",
+      "Arial-ItalicMT",
+      "ArialMT",
+      "Courier",
+      "KrutiDev010",
+      "KrutiDev010,Bold",
+      "KrutiDev010,Italic",
+      "KrutiDev010Condensed",
+      "KrutiDev690",
+      "Tahoma",
+      "TimesNewRomanPS-BoldItalicMT",
+      "TimesNewRomanPS-BoldMT",
+      "TimesNewRomanPS-ItalicMT",
+      "TimesNewRomanPSMT",
+      "TwCenMT-CondensedBold",
+      "WalkmanChanakya901Bold",
+      "WalkmanChanakya901Normal",
+      "WalkmanChanakyaBoldx901Normal",
+      "Wingdings-Regular"
+    ],
+    "strategy": "LEGACY_HINDI_DECODE (PyMuPDF span-level)"
+  },
+  {
+    "file": "Gyan Yog Yukt Ishwar Bhakti.pdf",
+    "pages": 16,
+    "page_size": "612 x 792 pts (letter)",
+    "chars_p1_3": 9533,
+    "font_profiles": [
+      "Other-Legacy-Hindi",
+      "Standard/Unicode",
+      "Symbol/Border",
+      "WalkmanChanakya"
+    ],
+    "fonts": [
+      "Amar-Bold",
+      "Gautami",
+      "TimesNewRomanPSMT",
+      "WalkmanChanakyaBoldx901Normal",
+      "Wingdings-Regular"
+    ],
+    "strategy": "LEGACY_HINDI_DECODE (PyMuPDF span-level)"
+  },
+  {
+    "file": "Ishwar Ka Swarup _ Uski Prapti.pdf",
+    "pages": 11,
+    "page_size": "595 x 842 pts (A4)",
+    "chars_p1_3": 10358,
+    "font_profiles": [
+      "KrutiDev",
+      "Other-Legacy-Hindi",
+      "Symbol/Border",
+      "WalkmanChanakya"
+    ],
+    "fonts": [
+      "AjayNormal-Bold",
+      "Khalnayak-Bold",
+      "Kruti-Dev690",
+      "Kruti-Dev710",
+      "KrutiDev160",
+      "KrutiDev210",
+      "KrutiDev240",
+      "WalkmanChanakya901Bold",
+      "WalkmanChanakya901Normal",
+      "WalkmanChanakyaBoldx901Normal",
+      "Wingdings-Regular"
+    ],
+    "strategy": "LEGACY_HINDI_DECODE (PyMuPDF span-level)"
+  },
+  {
+    "file": "Maharshi Harinandan Books/Anta Mati So Gati.pdf",
+    "pages": 56,
+    "page_size": "595 x 842 pts (A4)",
+    "chars_p1_3": 8166,
+    "font_profiles": [
+      "KrutiDev",
+      "Other-Legacy-Hindi",
+      "Standard/Unicode",
+      "Symbol/Border",
+      "WalkmanChanakya"
+    ],
+    "fonts": [
+      "Khalnayak-Bold",
+      "KrutiDev680",
+      "KrutiDev690",
+      "KrutiDev710",
+      "TimesNewRomanPS-BoldMT",
+      "TimesNewRomanPSMT",
+      "WalkmanChanakya901Bold",
+      "WalkmanChanakyaBoldx901Normal",
+      "Wingdings-Regular"
+    ],
+    "strategy": "LEGACY_HINDI_DECODE (PyMuPDF span-level)"
+  },
+  {
+    "file": "Maharshi Harinandan Books/Anter Ajab Bilas.pdf",
+    "pages": 56,
+    "page_size": "595 x 842 pts (A4)",
+    "chars_p1_3": 7452,
+    "font_profiles": [
+      "KrutiDev",
+      "Standard/Unicode",
+      "Symbol/Border",
+      "WalkmanChanakya"
+    ],
+    "fonts": [
+      "Arial-BoldMT",
+      "ArialMT",
+      "KrutiDev500Bold",
+      "KrutiDev690",
+      "KrutiDev710",
+      "TimesNewRomanPSMT",
+      "WalkmanChanakya901Bold",
+      "WalkmanChanakyaBoldx901Normal",
+      "Wingdings-Regular"
+    ],
+    "strategy": "LEGACY_HINDI_DECODE (PyMuPDF span-level)"
+  },
+  {
+    "file": "Maharshi Harinandan Books/Bhakti Binu Nahi Nistarai.pdf",
+    "pages": 61,
+    "page_size": "612 x 792 pts (letter)",
+    "chars_p1_3": 7595,
+    "font_profiles": [
+      "KrutiDev",
+      "Standard/Unicode",
+      "Symbol/Border",
+      "WalkmanChanakya"
+    ],
+    "fonts": [
+      "Arial-BoldMT",
+      "KrutiDev690",
+      "KrutiDev710",
+      "TimesNewRomanPSMT",
+      "WalkmanChanakya901Bold",
+      "WalkmanChanakyaBoldx901Normal",
+      "Wingdings-Regular"
+    ],
+    "strategy": "LEGACY_HINDI_DECODE (PyMuPDF span-level)"
+  },
+  {
+    "file": "Maharshi Harinandan Books/Maharshi Harinandan Avinandan Granth.pdf",
+    "pages": 644,
+    "page_size": "595 x 842 pts (A4)",
+    "chars_p1_3": 3364,
+    "font_profiles": [
+      "KrutiDev",
+      "Standard/Unicode",
+      "Symbol/Border",
+      "WalkmanChanakya"
+    ],
+    "fonts": [
+      "ArialMT",
+      "KrutiDev690",
+      "Symbol",
+      "TimesNewRomanPS-BoldMT",
+      "TimesNewRomanPSMT",
+      "WalkmanChanakya901Bold",
+      "WalkmanChanakyaBoldx901Normal",
+      "Wingdings-Regular",
+      "Wingdings2",
+      "Wingdings3"
+    ],
+    "strategy": "LEGACY_HINDI_DECODE (PyMuPDF span-level)"
+  },
+  {
+    "file": "Maharshi Harinandan Books/Man Pachihain Avsar Beete.pdf",
+    "pages": 64,
+    "page_size": "595 x 842 pts (A4)",
+    "chars_p1_3": 6016,
+    "font_profiles": [
+      "KrutiDev",
+      "Other",
+      "Other-Legacy-Hindi",
+      "Standard/Unicode",
+      "Symbol/Border",
+      "WalkmanChanakya"
+    ],
+    "fonts": [
+      "Khalnayak-Bold",
+      "KrutiDev680",
+      "KrutiDev690",
+      "KrutiDev710",
+      "TimesNewRomanPSMT",
+      "WalkmanChanakya901Bold",
+      "WalkmanChanakyaBoldx901Normal",
+      "Webdings",
+      "Wingdings-Regular"
+    ],
+    "strategy": "LEGACY_HINDI_DECODE (PyMuPDF span-level)"
+  },
+  {
+    "file": "Maharshi Harinandan Books/Purn Sukh Ka Rahasya.pdf",
+    "pages": 50,
+    "page_size": "595 x 842 pts (A4)",
+    "chars_p1_3": 4823,
+    "font_profiles": [
+      "KrutiDev",
+      "Other-Legacy-Hindi",
+      "Standard/Unicode",
+      "Symbol/Border",
+      "WalkmanChanakya"
+    ],
+    "fonts": [
+      "Khalnayak-Bold",
+      "KrutiDev500",
+      "KrutiDev500Bold",
+      "KrutiDev690",
+      "KrutiDev710",
+      "TimesNewRomanPS-BoldItalicMT",
+      "TimesNewRomanPSMT",
+      "WalkmanChanakya901Bold",
+      "WalkmanChanakya901Bold-Italic",
+      "WalkmanChanakya901Normal",
+      "WalkmanChanakyaBoldx901Normal",
+      "Wingdings-Regular"
+    ],
+    "strategy": "LEGACY_HINDI_DECODE (PyMuPDF span-level)"
+  },
+  {
+    "file": "Maharshi Mehi Abhinandan Granth.pdf",
+    "pages": 474,
+    "page_size": "595 x 842 pts (A4)",
+    "chars_p1_3": 4494,
+    "font_profiles": [
+      "KrutiDev",
+      "Standard/Unicode",
+      "Symbol/Border",
+      "WalkmanChanakya"
+    ],
+    "fonts": [
+      "Arial-BoldMT",
+      "ArialMT",
+      "Courier",
+      "KrutiDev550",
+      "KrutiDev690",
+      "KrutiDev700",
+      "KrutiDev710",
+      "KrutiDev732",
+      "TimesNewRomanPS-BoldMT",
+      "TimesNewRomanPSMT",
+      "WalkmanChanakya901Bold",
+      "WalkmanChanakyaBoldx901Normal",
+      "Wingdings-Regular",
+      "Wingdings2"
+    ],
+    "strategy": "LEGACY_HINDI_DECODE (PyMuPDF span-level)"
+  },
+  {
+    "file": "Maharshi Menhi - Vachnamrit, PART-1.pdf",
+    "pages": 60,
+    "page_size": "612 x 792 pts (letter)",
+    "chars_p1_3": 4467,
+    "font_profiles": [
+      "KrutiDev",
+      "Standard/Unicode",
+      "Symbol/Border",
+      "WalkmanChanakya"
+    ],
+    "fonts": [
+      "Arial",
+      "Arial,Bold",
+      "Courier",
+      "KrutiDev710",
+      "TimesNewRoman",
+      "Walkman-Chanakya-Boldx-901,Bold",
+      "WalkmanChanakya901Bold",
+      "WalkmanChanakyaBoldx901Normal",
+      "Wingdings-Regular"
+    ],
+    "strategy": "LEGACY_HINDI_DECODE (PyMuPDF span-level)"
+  },
+  {
+    "file": "Mahrshi Santsevi Books/Ek Gupt Mat.pdf",
+    "pages": 27,
+    "page_size": "595 x 842 pts (A4)",
+    "chars_p1_3": 7192,
+    "font_profiles": [
+      "KrutiDev",
+      "Standard/Unicode",
+      "Symbol/Border",
+      "WalkmanChanakya"
+    ],
+    "fonts": [
+      "KrutiDev160",
+      "KrutiDev690",
+      "KrutiDev692",
+      "MSReferenceSpecialty",
+      "MonotypeSorts",
+      "Times-Bold",
+      "Walkman-Chanakya-901",
+      "Walkman-Chanakya-Boldx-901,Bold",
+      "WalkmanChanakya901Bold",
+      "WalkmanChanakyaBoldx901Normal"
+    ],
+    "strategy": "LEGACY_HINDI_DECODE (PyMuPDF span-level)"
+  },
+  {
+    "file": "Mahrshi Santsevi Books/Maharshi Santsevi Pravachan Piyush Part-I.pdf",
+    "pages": 900,
+    "page_size": "595 x 842 pts (A4)",
+    "chars_p1_3": 1337,
+    "font_profiles": [
+      "KrutiDev",
+      "Other-Legacy-Hindi",
+      "Standard/Unicode",
+      "Symbol/Border",
+      "WalkmanChanakya"
+    ],
+    "fonts": [
+      "AjayNormal,Bold",
+      "Amar,Bold",
+      "Cambria-Bold",
+      "Courier",
+      "KrutiDev100",
+      "KrutiDev500,Bold",
+      "KrutiDev690",
+      "KrutiDev700",
+      "KrutiDev710",
+      "Symbol",
+      "Tahoma",
+      "TimesNewRoman",
+      "TimesNewRoman,Bold",
+      "Walkman-Chanakya-901",
+      "Walkman-Chanakya-905",
+      "Walkman-Chanakya-Boldx-901,Bold",
+      "WalkmanChanakya901Bold",
+      "WalkmanChanakyaBoldx901Normal",
+      "Wingdings-Regular",
+      "Wingdings2"
+    ],
+    "strategy": "LEGACY_HINDI_DECODE (PyMuPDF span-level)"
+  },
+  {
+    "file": "Mahrshi Santsevi Books/Maharshi Santsevi Pravachan Piyush Part-II.pdf",
+    "pages": 546,
+    "page_size": "348 x 432 pts",
+    "chars_p1_3": 644,
+    "font_profiles": [
+      "KrutiDev",
+      "Other",
+      "Other-Legacy-Hindi",
+      "Standard/Unicode",
+      "Symbol/Border",
+      "WalkmanChanakya"
+    ],
+    "fonts": [
+      "AjayNormal,Bold",
+      "Amar,Bold",
+      "Arial",
+      "Courier",
+      "Khalnayak-Bold",
+      "KrutiDev690",
+      "KrutiDev700",
+      "KrutiDev710",
+      "SymbolMT",
+      "Tahoma",
+      "Times-Bold",
+      "TimesNewRoman",
+      "TimesNewRoman,Bold",
+      "Walkman-Chanakya-901",
+      "Walkman-Chanakya-Boldx-901,Bold",
+      "WalkmanChanakya901Bold",
+      "WalkmanChanakya901Bold-Italic",
+      "WalkmanChanakyaBoldx901Normal",
+      "Webdings",
+      "Wingdings-Regular"
+    ],
+    "strategy": "LEGACY_HINDI_DECODE (PyMuPDF span-level)"
+  },
+  {
+    "file": "Mahrshi Santsevi Books/Om Vivechan.pdf",
+    "pages": 57,
+    "page_size": "612 x 792 pts (letter)",
+    "chars_p1_3": 4977,
+    "font_profiles": [
+      "Other-Legacy-Hindi",
+      "Standard/Unicode",
+      "Symbol/Border",
+      "WalkmanChanakya"
+    ],
+    "fonts": [
+      "Arial-BoldMT",
+      "Khalnayak-Bold",
+      "TimesNewRomanPS-BoldMT",
+      "TimesNewRomanPSMT",
+      "WalkmanChanakya901Bold",
+      "WalkmanChanakya901Normal",
+      "WalkmanChanakyaBoldx901Normal",
+      "Wingdings-Regular"
+    ],
+    "strategy": "LEGACY_HINDI_DECODE (PyMuPDF span-level)"
+  },
+  {
+    "file": "Mahrshi Santsevi Books/Pramatm Darshan.pdf",
+    "pages": 52,
+    "page_size": "595 x 842 pts (A4)",
+    "chars_p1_3": 4131,
+    "font_profiles": [
+      "Other-Legacy-Hindi",
+      "Standard/Unicode",
+      "Symbol/Border",
+      "WalkmanChanakya"
+    ],
+    "fonts": [
+      "Arial,Bold",
+      "Khalnayak-Bold",
+      "TimesNewRoman",
+      "TimesNewRoman,Bold",
+      "Walkman-Chanakya-901",
+      "Walkman-Chanakya-Boldx-901,Bold",
+      "WalkmanChanakya901Bold",
+      "WalkmanChanakyaBoldx901Normal",
+      "Wingdings-Regular"
+    ],
+    "strategy": "LEGACY_HINDI_DECODE (PyMuPDF span-level)"
+  },
+  {
+    "file": "Mahrshi Santsevi Books/Rajgir Haridwar Dilli Satsang.pdf",
+    "pages": 85,
+    "page_size": "612 x 792 pts (letter)",
+    "chars_p1_3": 3006,
+    "font_profiles": [
+      "KrutiDev",
+      "Other-Legacy-Hindi",
+      "Standard/Unicode",
+      "Symbol/Border",
+      "WalkmanChanakya"
+    ],
+    "fonts": [
+      "Arial-BoldMT",
+      "Khalnayak-Bold",
+      "Khalnayak-Normal",
+      "KrutiDev690",
+      "KrutiDev710",
+      "TimesNewRomanPSMT",
+      "WalkmanChanakya901Bold",
+      "WalkmanChanakyaBoldx901Normal",
+      "Wingdings-Regular"
+    ],
+    "strategy": "LEGACY_HINDI_DECODE (PyMuPDF span-level)"
+  },
+  {
+    "file": "Moksha Darshan.pdf",
+    "pages": 40,
+    "page_size": "612 x 792 pts (letter)",
+    "chars_p1_3": 5127,
+    "font_profiles": [
+      "KrutiDev",
+      "Other-Legacy-Hindi",
+      "Standard/Unicode",
+      "WalkmanChanakya"
+    ],
+    "fonts": [
+      "ArialMT",
+      "Courier",
+      "Khalnayak-Bold",
+      "KrutiDev160",
+      "KrutiDev500Bold",
+      "KrutiDev690",
+      "KrutiDev710",
+      "TimesNewRomanPSMT",
+      "WalkmanChanakya901Normal",
+      "WalkmanChanakyaBoldx901Normal"
+    ],
+    "strategy": "LEGACY_HINDI_DECODE (PyMuPDF span-level)"
+  },
+  {
+    "file": "Other Books/Amighoot.pdf",
+    "pages": 80,
+    "page_size": "595 x 842 pts (A4)",
+    "chars_p1_3": 3986,
+    "font_profiles": [
+      "KrutiDev",
+      "Standard/Unicode",
+      "Symbol/Border",
+      "WalkmanChanakya"
+    ],
+    "fonts": [
+      "Arial-BoldMT",
+      "ArialMT",
+      "KrutiDev170",
+      "KrutiDev500Bold",
+      "KrutiDev690",
+      "KrutiDev710",
+      "MSReferenceSpecialty",
+      "WalkmanChanakya901Bold",
+      "WalkmanChanakya901Normal",
+      "WalkmanChanakyaBoldx901Normal",
+      "Wingdings-Regular"
+    ],
+    "strategy": "LEGACY_HINDI_DECODE (PyMuPDF span-level)"
+  },
+  {
+    "file": "Other Books/Brahmrshi sant bishnukant bhajnawali.pdf",
+    "pages": 24,
+    "page_size": "612 x 792 pts (letter)",
+    "chars_p1_3": 8026,
+    "font_profiles": [
+      "Standard/Unicode",
+      "Symbol/Border",
+      "WalkmanChanakya"
+    ],
+    "fonts": [
+      "Arial-BoldMT",
+      "Tahoma-Bold",
+      "TimesNewRomanPSMT",
+      "WalkmanChanakya901Bold",
+      "WalkmanChanakya901Bold-Italic",
+      "WalkmanChanakyaBoldx901Normal",
+      "Wingdings-Regular",
+      "Wingdings3"
+    ],
+    "strategy": "LEGACY_HINDI_DECODE (PyMuPDF span-level)"
+  },
+  {
+    "file": "Other Books/Maharshi Mehi Charit.pdf",
+    "pages": 114,
+    "page_size": "595 x 842 pts (A4)",
+    "chars_p1_3": 4339,
+    "font_profiles": [
+      "KrutiDev",
+      "Other",
+      "Standard/Unicode",
+      "WalkmanChanakya"
+    ],
+    "fonts": [
+      "ArialMT",
+      "Kruti-Dev680",
+      "Kruti-Dev690",
+      "KrutiDev021",
+      "KrutiDev125",
+      "KrutiDev500,Bold",
+      "TimesNewRomanPS-BoldMT",
+      "TimesNewRomanPSMT",
+      "WalkmanChanakya901Bold",
+      "WalkmanChanakya901Normal",
+      "WalkmanChanakyaBoldx901Normal",
+      "Webdings"
+    ],
+    "strategy": "LEGACY_HINDI_DECODE (PyMuPDF span-level)"
+  },
+  {
+    "file": "Other Books/Shahi Bhajnawali Satik.pdf",
+    "pages": 25,
+    "page_size": "612 x 792 pts (letter)",
+    "chars_p1_3": 6831,
+    "font_profiles": [
+      "Standard/Unicode",
+      "Symbol/Border",
+      "WalkmanChanakya"
+    ],
+    "fonts": [
+      "ArialMT",
+      "Tahoma-Bold",
+      "TimesNewRomanPSMT",
+      "WalkmanChanakya901Bold",
+      "WalkmanChanakya901Bold-Italic",
+      "WalkmanChanakya901Normal",
+      "WalkmanChanakyaBoldx901Normal",
+      "Wingdings-Regular",
+      "Wingdings3"
+    ],
+    "strategy": "LEGACY_HINDI_DECODE (PyMuPDF span-level)"
+  },
+  {
+    "file": "Philosophy-Of-Liberation-Moksha-Darshan.pdf",
+    "pages": 26,
+    "page_size": "612 x 792 pts (letter)",
+    "chars_p1_3": 10859,
+    "font_profiles": [
+      "Standard/Unicode"
+    ],
+    "fonts": [
+      "Arial-BoldMT",
+      "ArialMT"
+    ],
+    "strategy": "UNICODE_OR_ENGLISH_EXTRACT"
+  },
+  {
+    "file": "Santwani Satik.pdf",
+    "pages": 116,
+    "page_size": "595 x 842 pts (A4)",
+    "chars_p1_3": 5098,
+    "font_profiles": [
+      "KrutiDev",
+      "Other",
+      "Other-Legacy-Hindi",
+      "Standard/Unicode",
+      "Symbol/Border",
+      "WalkmanChanakya"
+    ],
+    "fonts": [
+      "Arial-BoldMT",
+      "Khalnayak-Bold",
+      "Khalnayak-Normal",
+      "Kruti-Dev690",
+      "Kruti-Dev692",
+      "Kruti-Dev710",
+      "KrutiDev500,Bold",
+      "MSReferenceSansSerif",
+      "T1",
+      "TimesNewRomanPS-BoldMT",
+      "TimesNewRomanPSMT",
+      "Vrinda",
+      "WalkmanChanakya901Bold",
+      "WalkmanChanakya901Bold-Italic",
+      "WalkmanChanakya901Normal",
+      "WalkmanChanakyaBoldx901Normal",
+      "Webdings",
+      "Wingdings-Regular"
+    ],
+    "strategy": "LEGACY_HINDI_DECODE (PyMuPDF span-level)"
+  },
+  {
+    "file": "Satsang Sudaha Bhag-4.pdf",
+    "pages": 65,
+    "page_size": "595 x 842 pts (A4)",
+    "chars_p1_3": 5645,
+    "font_profiles": [
+      "KrutiDev",
+      "Standard/Unicode",
+      "Symbol/Border",
+      "WalkmanChanakya"
+    ],
+    "fonts": [
+      "Arial",
+      "Arial,Bold",
+      "KrutiDev690",
+      "KrutiDev710",
+      "TimesNewRoman",
+      "TimesNewRoman,Bold",
+      "Walkman-Chanakya-901",
+      "Walkman-Chanakya-Boldx-901,Bold",
+      "WalkmanChanakya901Bold",
+      "WalkmanChanakyaBoldx901Normal",
+      "Wingdings-Regular"
+    ],
+    "strategy": "LEGACY_HINDI_DECODE (PyMuPDF span-level)"
+  },
+  {
+    "file": "Satsang Sudha Bhag-2.pdf",
+    "pages": 66,
+    "page_size": "595 x 842 pts (A4)",
+    "chars_p1_3": 6016,
+    "font_profiles": [
+      "KrutiDev",
+      "Other-Legacy-Hindi",
+      "Standard/Unicode",
+      "Symbol/Border",
+      "WalkmanChanakya"
+    ],
+    "fonts": [
+      "Agra",
+      "Agra,Bold",
+      "Amar,Bold",
+      "Khalnayak",
+      "Khalnayak-Bold",
+      "KrutiDev690",
+      "KrutiDev710",
+      "TimesNewRoman",
+      "Walkman-Chanakya-901",
+      "Walkman-Chanakya-Boldx-901,Bold",
+      "WalkmanChanakya901Bold",
+      "WalkmanChanakyaBoldx901Normal",
+      "Wingdings-Regular"
+    ],
+    "strategy": "LEGACY_HINDI_DECODE (PyMuPDF span-level)"
+  },
+  {
+    "file": "Satsang Sudha Bhag-3.pdf",
+    "pages": 69,
+    "page_size": "612 x 792 pts (letter)",
+    "chars_p1_3": 3418,
+    "font_profiles": [
+      "KrutiDev",
+      "Other-Legacy-Hindi",
+      "Standard/Unicode",
+      "Symbol/Border",
+      "WalkmanChanakya"
+    ],
+    "fonts": [
+      "Arial",
+      "Arial,Bold",
+      "CommonBullets",
+      "Khalnayak",
+      "Khalnayak-Bold",
+      "Khalnayak-NormalItalic",
+      "KrishnaNormal",
+      "KrutiDev010",
+      "KrutiDev010,Bold",
+      "KrutiDev021",
+      "KrutiDev110",
+      "KrutiDev160",
+      "KrutiDev710",
+      "TimesNewRoman,Bold",
+      "Walkman-Chanakya-Boldx-901,Bold"
+    ],
+    "strategy": "LEGACY_HINDI_DECODE (PyMuPDF span-level)"
+  },
+  {
+    "file": "Satsang sudha Bhag 3.pdf",
+    "pages": 60,
+    "page_size": "612 x 792 pts (letter)",
+    "chars_p1_3": 4723,
+    "font_profiles": [
+      "KrutiDev",
+      "Other-Legacy-Hindi",
+      "Standard/Unicode",
+      "Symbol/Border",
+      "WalkmanChanakya"
+    ],
+    "fonts": [
+      "Arial-BoldMT",
+      "ArialMT",
+      "Khalnayak-Bold",
+      "Khalnayak-Normal",
+      "Khalnayak-NormalItalic",
+      "Krishna-Bold",
+      "Kruti-Dev710",
+      "KrutiDev010",
+      "KrutiDev010Bold",
+      "KrutiDev016",
+      "KrutiDev021",
+      "KrutiDev110",
+      "KrutiDev160",
+      "TimesNewRomanPS-BoldMT",
+      "TimesNewRomanPSMT",
+      "WalkmanChanakyaBoldx901Normal",
+      "Wingdings-Regular"
+    ],
+    "strategy": "LEGACY_HINDI_DECODE (PyMuPDF span-level)"
+  },
+  {
+    "file": "Stsangyoga All 4 Parts.pdf",
+    "pages": 193,
+    "page_size": "595 x 842 pts (A4)",
+    "chars_p1_3": 6572,
+    "font_profiles": [
+      "KrutiDev",
+      "Standard/Unicode",
+      "Symbol/Border",
+      "WalkmanChanakya"
+    ],
+    "fonts": [
+      "Arial-BoldMT",
+      "ArialMT",
+      "Courier",
+      "Kruti-Dev690",
+      "Kruti-Dev710",
+      "KrutiDev010",
+      "KrutiDev010Bold",
+      "KrutiDev011",
+      "KrutiDev020",
+      "KrutiDev021",
+      "KrutiDev041",
+      "KrutiDev210",
+      "TimesNewRomanPS-BoldMT",
+      "TimesNewRomanPSMT",
+      "WalkmanChanakya901Bold",
+      "WalkmanChanakya901Bold-Italic",
+      "WalkmanChanakya901Normal",
+      "WalkmanChanakyaBoldx901Normal",
+      "Wingdings-Regular"
+    ],
+    "strategy": "LEGACY_HINDI_DECODE (PyMuPDF span-level)"
+  },
+  {
+    "file": "Swami Kamlananda Books/01. Guru Gyan Padawali.pdf",
+    "pages": 66,
+    "page_size": "603 x 414 pts",
+    "chars_p1_3": 4234,
+    "font_profiles": [
+      "KrutiDev",
+      "Standard/Unicode",
+      "Symbol/Border",
+      "WalkmanChanakya"
+    ],
+    "fonts": [
+      "ArialMT",
+      "KrutiDev500,Bold",
+      "KrutiDev680",
+      "KrutiDev690",
+      "KrutiDev710",
+      "TimesNewRomanPS-BoldMT",
+      "TimesNewRomanPSMT",
+      "WalkmanChanakya901Bold",
+      "WalkmanChanakya901Bold-Italic",
+      "WalkmanChanakya901Normal",
+      "WalkmanChanakyaBoldx901Normal",
+      "Wingdings",
+      "Wingdings3"
+    ],
+    "strategy": "LEGACY_HINDI_DECODE (PyMuPDF span-level)"
+  },
+  {
+    "file": "Swami Kamlananda Books/02. Guru Gyan Bhajanawali.pdf",
+    "pages": 62,
+    "page_size": "612 x 396 pts",
+    "chars_p1_3": 3924,
+    "font_profiles": [
+      "KrutiDev",
+      "Standard/Unicode",
+      "Symbol/Border",
+      "WalkmanChanakya"
+    ],
+    "fonts": [
+      "ArialMT",
+      "KrutiDev400",
+      "KrutiDev500,Bold",
+      "KrutiDev690",
+      "KrutiDev710",
+      "TimesNewRomanPS-BoldMT",
+      "TimesNewRomanPSMT",
+      "WalkmanChanakya901Bold",
+      "WalkmanChanakya901Bold-Italic",
+      "WalkmanChanakya901Normal",
+      "WalkmanChanakyaBoldx901Normal",
+      "Wingdings",
+      "Wingdings3"
+    ],
+    "strategy": "LEGACY_HINDI_DECODE (PyMuPDF span-level)"
+  },
+  {
+    "file": "Swami Kamlananda Books/03. Ankhiya Band ke Chalwai Ho - Santmat Lokgeet.pdf",
+    "pages": 14,
+    "page_size": "612 x 396 pts",
+    "chars_p1_3": 3266,
+    "font_profiles": [
+      "KrutiDev",
+      "Standard/Unicode",
+      "Symbol/Border",
+      "WalkmanChanakya"
+    ],
+    "fonts": [
+      "ArialMT",
+      "KrutiDev690",
+      "KrutiDev710",
+      "WalkmanChanakya901Bold",
+      "WalkmanChanakya901Normal",
+      "WalkmanChanakyaBoldx901Normal",
+      "Wingdings"
+    ],
+    "strategy": "LEGACY_HINDI_DECODE (PyMuPDF span-level)"
+  },
+  {
+    "file": "Swami Kamlananda Books/04. Santmat Bhajnawali, Part-I .pdf",
+    "pages": 57,
+    "page_size": "612 x 792 pts (letter)",
+    "chars_p1_3": 4548,
+    "font_profiles": [
+      "KrutiDev",
+      "Standard/Unicode",
+      "Symbol/Border",
+      "WalkmanChanakya"
+    ],
+    "fonts": [
+      "ArialMT",
+      "KrutiDev400",
+      "KrutiDev500,Bold",
+      "KrutiDev690",
+      "KrutiDev710",
+      "TimesNewRomanPS-BoldMT",
+      "TimesNewRomanPSMT",
+      "WalkmanChanakya901Bold",
+      "WalkmanChanakya901Bold-Italic",
+      "WalkmanChanakya901Normal",
+      "WalkmanChanakyaBoldx901Normal",
+      "Wingdings",
+      "Wingdings3"
+    ],
+    "strategy": "LEGACY_HINDI_DECODE (PyMuPDF span-level)"
+  },
+  {
+    "file": "Swami Kamlananda Books/05. Santmat Bhajnawali, Part-II .pdf",
+    "pages": 46,
+    "page_size": "612 x 792 pts (letter)",
+    "chars_p1_3": 7113,
+    "font_profiles": [
+      "KrutiDev",
+      "Standard/Unicode",
+      "Symbol/Border",
+      "WalkmanChanakya"
+    ],
+    "fonts": [
+      "ArialMT",
+      "KrutiDev400",
+      "KrutiDev500,Bold",
+      "KrutiDev690",
+      "KrutiDev710",
+      "TimesNewRomanPSMT",
+      "WalkmanChanakya901Bold",
+      "WalkmanChanakya901Bold-Italic",
+      "WalkmanChanakya901Normal",
+      "WalkmanChanakyaBoldx901Normal",
+      "Wingdings",
+      "Wingdings3"
+    ],
+    "strategy": "LEGACY_HINDI_DECODE (PyMuPDF span-level)"
+  },
+  {
+    "file": "Swami Kamlananda Books/06. Santmat Bhajnawali Sar.pdf",
+    "pages": 30,
+    "page_size": "612 x 792 pts (letter)",
+    "chars_p1_3": 5778,
+    "font_profiles": [
+      "KrutiDev",
+      "Standard/Unicode",
+      "Symbol/Border",
+      "WalkmanChanakya"
+    ],
+    "fonts": [
+      "ArialMT",
+      "KrutiDev400",
+      "KrutiDev500,Bold",
+      "KrutiDev690",
+      "KrutiDev710",
+      "TimesNewRomanPSMT",
+      "WalkmanChanakya901Bold",
+      "WalkmanChanakya901Bold-Italic",
+      "WalkmanChanakya901Normal",
+      "WalkmanChanakyaBoldx901Normal",
+      "WedSymboLys",
+      "Wingdings",
+      "Wingdings3"
+    ],
+    "strategy": "LEGACY_HINDI_DECODE (PyMuPDF span-level)"
+  },
+  {
+    "file": "Swami Kamlananda Books/07. Kamalanand Atmakatha.pdf",
+    "pages": 32,
+    "page_size": "612 x 792 pts (letter)",
+    "chars_p1_3": 5610,
+    "font_profiles": [
+      "KrutiDev",
+      "Standard/Unicode",
+      "Symbol/Border",
+      "WalkmanChanakya"
+    ],
+    "fonts": [
+      "Arial-BoldMT",
+      "ArialMT",
+      "KrutiDev400",
+      "KrutiDev500,Bold",
+      "KrutiDev670",
+      "KrutiDev680",
+      "KrutiDev690",
+      "KrutiDev701",
+      "Tahoma",
+      "TimesNewRomanPSMT",
+      "WalkmanChanakya901Bold",
+      "WalkmanChanakya901Normal",
+      "WalkmanChanakyaBoldx901Normal",
+      "Wingdings"
+    ],
+    "strategy": "LEGACY_HINDI_DECODE (PyMuPDF span-level)"
+  },
+  {
+    "file": "Swami Kamlananda Books/09. Maharshi Mehi Santmat Siddhant Satik .pdf",
+    "pages": 69,
+    "page_size": "612 x 792 pts (letter)",
+    "chars_p1_3": 5321,
+    "font_profiles": [
+      "ShreeLipi",
+      "Standard/Unicode",
+      "Symbol/Border",
+      "WalkmanChanakya"
+    ],
+    "fonts": [
+      "Arial-BoldMT",
+      "DV_ME_Shree0700",
+      "Tahoma",
+      "TimesNewRomanPS-BoldMT",
+      "TimesNewRomanPS-ItalicMT",
+      "TimesNewRomanPSMT",
+      "WalkmanChanakya901Bold",
+      "WalkmanChanakya901Bold-Italic",
+      "WalkmanChanakyaBoldx901Normal",
+      "Wingdings",
+      "Wingdings3"
+    ],
+    "strategy": "LEGACY_HINDI_DECODE (PyMuPDF span-level)"
+  },
+  {
+    "file": "Swami Kamlananda Books/10. Yog me Asan Pranayam.pdf",
+    "pages": 40,
+    "page_size": "595 x 842 pts (A4)",
+    "chars_p1_3": 6086,
+    "font_profiles": [
+      "KrutiDev",
+      "Standard/Unicode",
+      "Symbol/Border",
+      "WalkmanChanakya"
+    ],
+    "fonts": [
+      "ArialMT",
+      "KrutiDev500,Bold",
+      "KrutiDev680",
+      "KrutiDev690",
+      "KrutiDev710",
+      "Tahoma",
+      "TimesNewRomanPS-BoldMT",
+      "TimesNewRomanPSMT",
+      "WalkmanChanakya901Bold",
+      "WalkmanChanakya901Bold-Italic",
+      "WalkmanChanakya901Normal",
+      "WalkmanChanakyaBoldx901Normal",
+      "Wingdings"
+    ],
+    "strategy": "LEGACY_HINDI_DECODE (PyMuPDF span-level)"
+  },
+  {
+    "file": "Swami Kamlananda Books/11. Maharshi Mehi Ke Sir Par Saat Jataayen.pdf",
+    "pages": 40,
+    "page_size": "612 x 792 pts (letter)",
+    "chars_p1_3": 5035,
+    "font_profiles": [
+      "ShreeLipi",
+      "Standard/Unicode",
+      "Symbol/Border",
+      "WalkmanChanakya"
+    ],
+    "fonts": [
+      "Arial-BoldMT",
+      "DV_ME_Shree0700",
+      "Tahoma",
+      "TimesNewRomanPS-BoldMT",
+      "TimesNewRomanPSMT",
+      "WalkmanChanakya901Bold",
+      "WalkmanChanakya901Normal",
+      "WalkmanChanakyaBoldx901Normal",
+      "Wingdings",
+      "Wingdings3"
+    ],
+    "strategy": "LEGACY_HINDI_DECODE (PyMuPDF span-level)"
+  },
+  {
+    "file": "Swami Kamlananda Books/12. Sadguru Maharshi Mehi ki Adabhut Lila.pdf",
+    "pages": 59,
+    "page_size": "612 x 792 pts (letter)",
+    "chars_p1_3": 4501,
+    "font_profiles": [
+      "ShreeLipi",
+      "Standard/Unicode",
+      "Symbol/Border",
+      "WalkmanChanakya"
+    ],
+    "fonts": [
+      "Arial-BoldMT",
+      "DV_ME_Shree0700",
+      "Tahoma",
+      "TimesNewRomanPS-BoldMT",
+      "TimesNewRomanPSMT",
+      "WalkmanChanakya901Bold",
+      "WalkmanChanakya901Bold-Italic",
+      "WalkmanChanakyaBoldx901Normal",
+      "Wingdings",
+      "Wingdings3"
+    ],
+    "strategy": "LEGACY_HINDI_DECODE (PyMuPDF span-level)"
+  },
+  {
+    "file": "Swami Kamlananda Books/13- Know Thyself.pdf",
+    "pages": 31,
+    "page_size": "612 x 792 pts (letter)",
+    "chars_p1_3": 4599,
+    "font_profiles": [
+      "ShreeLipi",
+      "Standard/Unicode",
+      "Symbol/Border",
+      "WalkmanChanakya"
+    ],
+    "fonts": [
+      "Arial-BoldMT",
+      "DV_ME_Shree0700",
+      "Tahoma",
+      "TimesNewRomanPS-BoldMT",
+      "TimesNewRomanPSMT",
+      "WalkmanChanakya901Bold",
+      "WalkmanChanakyaBoldx901Normal",
+      "Wingdings",
+      "Wingdings3"
+    ],
+    "strategy": "LEGACY_HINDI_DECODE (PyMuPDF span-level)"
+  },
+  {
+    "file": "Swami Kamlananda Books/14. Maunbrat-Dhyan-Gufabas Avam Maharshi Mehi Vani.pdf",
+    "pages": 48,
+    "page_size": "612 x 792 pts (letter)",
+    "chars_p1_3": 6291,
+    "font_profiles": [
+      "ShreeLipi",
+      "Standard/Unicode",
+      "Symbol/Border",
+      "WalkmanChanakya"
+    ],
+    "fonts": [
+      "ArialMT",
+      "DV_ME_Shree0700",
+      "Tahoma",
+      "TimesNewRomanPSMT",
+      "WalkmanChanakya901Bold",
+      "WalkmanChanakyaBoldx901Normal",
+      "Wingdings",
+      "Wingdings3"
+    ],
+    "strategy": "LEGACY_HINDI_DECODE (PyMuPDF span-level)"
+  },
+  {
+    "file": "Swami Swaroopananda Books/Bang Bhajnawali Bengali.pdf",
+    "pages": 11,
+    "page_size": "595 x 842 pts (A4)",
+    "chars_p1_3": 9435,
+    "font_profiles": [
+      "STM-Bengali",
+      "Standard/Unicode"
+    ],
+    "fonts": [
+      "STM-BNP-Arjun",
+      "STM-BNP-Arjun-Bold",
+      "TimesNewRoman"
+    ],
+    "strategy": "LEGACY_BENGALI_DECODE + OCR_VERIFY"
+  },
+  {
+    "file": "Swami Swaroopananda Books/Divya Dharmopdesh.pdf",
+    "pages": 36,
+    "page_size": "612 x 792 pts (letter)",
+    "chars_p1_3": 6269,
+    "font_profiles": [
+      "KrutiDev",
+      "Standard/Unicode",
+      "Symbol/Border",
+      "WalkmanChanakya"
+    ],
+    "fonts": [
+      "Courier-Bold",
+      "KrutiDev500Bold",
+      "KrutiDev690",
+      "Tahoma",
+      "TimesNewRomanPSMT",
+      "WalkmanChanakya901Bold",
+      "WalkmanChanakya901Normal",
+      "WalkmanChanakyaBoldx901Normal",
+      "Wingdings-Regular"
+    ],
+    "strategy": "LEGACY_HINDI_DECODE (PyMuPDF span-level)"
+  },
+  {
+    "file": "Swami Swaroopananda Books/Santmat Saswat Bang Bhajnawali.pdf",
+    "pages": 35,
+    "page_size": "595 x 842 pts (A4)",
+    "chars_p1_3": 5498,
+    "font_profiles": [
+      "Standard/Unicode",
+      "Symbol/Border",
+      "WalkmanChanakya"
+    ],
+    "fonts": [
+      "ArialMT",
+      "Tahoma-Bold",
+      "TimesNewRomanPSMT",
+      "WalkmanChanakya901Bold",
+      "WalkmanChanakya901Bold-Italic",
+      "WalkmanChanakya901Normal",
+      "WalkmanChanakyaBoldx901Normal",
+      "Wingdings-Regular",
+      "Wingdings3"
+    ],
+    "strategy": "LEGACY_HINDI_DECODE (PyMuPDF span-level)"
+  },
+  {
+    "file": "Swami Swaroopananda Books/Swaroop Bhajanawali.pdf",
+    "pages": 33,
+    "page_size": "841.89 x 720 pts",
+    "chars_p1_3": 1487,
+    "font_profiles": [
+      "KrutiDev",
+      "Standard/Unicode",
+      "Symbol/Border",
+      "WalkmanChanakya"
+    ],
+    "fonts": [
+      "ArialMT",
+      "KrutiDev500Bold",
+      "KrutiDev680",
+      "KrutiDev690",
+      "KrutiDev710",
+      "Tahoma",
+      "TimesNewRomanPSMT",
+      "WalkmanChanakya901Bold",
+      "WalkmanChanakya901Normal",
+      "WalkmanChanakyaBoldx901Normal",
+      "Wingdings-Regular"
+    ],
+    "strategy": "LEGACY_HINDI_DECODE (PyMuPDF span-level)"
+  },
+  {
+    "file": "Swami Swaroopananda Books/Yog Ramayan.pdf",
+    "pages": 54,
+    "page_size": "585 x 459 pts",
+    "chars_p1_3": 0,
+    "font_profiles": [],
+    "fonts": [],
+    "strategy": "OCR_REQUIRED (image-only)"
+  },
+  {
+    "file": "Ved Darshan Yog.pdf",
+    "pages": 80,
+    "page_size": "595 x 842 pts (A4)",
+    "chars_p1_3": 3609,
+    "font_profiles": [
+      "KrutiDev",
+      "Other",
+      "Standard/Unicode",
+      "Symbol/Border",
+      "WalkmanChanakya"
+    ],
+    "fonts": [
+      "Arial-BoldMT",
+      "ArialMT",
+      "Courier",
+      "Courier-Bold",
+      "Kruti-Dev690",
+      "Kruti-Dev710",
+      "WalkmanChanakya901Bold",
+      "WalkmanChanakyaBoldx901Normal",
+      "Webdings",
+      "Wingdings-Regular"
+    ],
+    "strategy": "LEGACY_HINDI_DECODE (PyMuPDF span-level)"
+  },
+  {
+    "file": "Vinay Partika Sar satik.pdf",
+    "pages": 28,
+    "page_size": "595 x 842 pts (A4)",
+    "chars_p1_3": 5855,
+    "font_profiles": [
+      "KrutiDev",
+      "Other",
+      "Other-Legacy-Hindi",
+      "Standard/Unicode",
+      "WalkmanChanakya"
+    ],
+    "fonts": [
+      "Amar,Bold",
+      "Khalnayak",
+      "Khalnayak-Bold",
+      "KrutiDev690",
+      "KrutiDev710",
+      "TimesNewRoman",
+      "Walkman-Chanakya-901",
+      "WalkmanChanakya901Bold",
+      "WalkmanChanakyaBoldx901Normal",
+      "ZapfDingbatsITCbyBT-Regular"
+    ],
+    "strategy": "LEGACY_HINDI_DECODE (PyMuPDF span-level)"
+  }
+]
