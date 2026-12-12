@@ -22,6 +22,59 @@ try:
 except ImportError:
     np = None
 
+try:
+    import onnxruntime as _ort
+    from tokenizers import Tokenizer as _Tokenizer
+except ImportError:
+    _ort = None
+    _Tokenizer = None
+
+ONNX_MODEL_PATH = Path(
+    os.environ.get(
+        "TATTVA_ONNX_MODEL",
+        str(Path(__file__).resolve().parent.parent / "models" / "hinglish-embed-small" / "onnx" / "model_quantized.onnx"),
+    )
+)
+ONNX_TOK_PATH = Path(
+    os.environ.get(
+        "TATTVA_ONNX_TOKENIZER",
+        str(Path(__file__).resolve().parent.parent / "models" / "hinglish-embed-small" / "tokenizer.json"),
+    )
+)
+_EMBED_CACHE = {"loaded": False, "tok": None, "sess": None}
+
+
+def encode_query_onnx(query: str) -> Optional[List[float]]:
+    """Lazy-load INT8 ONNX query embedder if available; return None otherwise."""
+    if np is None or _ort is None or _Tokenizer is None:
+        return None
+    if not _EMBED_CACHE["loaded"]:
+        _EMBED_CACHE["loaded"] = True
+        if ONNX_MODEL_PATH.exists() and ONNX_TOK_PATH.exists():
+            try:
+                tok = _Tokenizer.from_file(str(ONNX_TOK_PATH))
+                tok.enable_truncation(max_length=256)
+                tok.enable_padding(pad_id=0, pad_token="[PAD]")
+                sess = _ort.InferenceSession(str(ONNX_MODEL_PATH), providers=["CPUExecutionProvider"])
+                _EMBED_CACHE["tok"] = tok
+                _EMBED_CACHE["sess"] = sess
+            except Exception as exc:
+                print(f"[WARN] Failed to load ONNX query embedder: {exc}")
+    tok, sess = _EMBED_CACHE["tok"], _EMBED_CACHE["sess"]
+    if tok is None or sess is None:
+        return None
+    enc = tok.encode(f"query: {query}")
+    input_ids = np.array([enc.ids], dtype=np.int64)
+    attn_mask = np.array([enc.attention_mask], dtype=np.int64)
+    type_ids = np.zeros_like(input_ids, dtype=np.int64)
+    out = sess.run(None, {"input_ids": input_ids, "attention_mask": attn_mask, "token_type_ids": type_ids})[0]
+    mask_exp = attn_mask[:, :, None].astype(np.float32)
+    pooled = (out * mask_exp).sum(axis=1) / np.clip(mask_exp.sum(axis=1), 1e-9, None)
+    norm = float(np.linalg.norm(pooled))
+    if norm > 1e-9:
+        pooled = pooled / norm
+    return pooled[0].astype(np.float32).tolist()
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
@@ -342,6 +395,10 @@ class TattvaHandler(BaseHTTPRequestHandler):
                 "vector_count": vec_count,
                 "vector_model": vec_model,
                 "numpy_accel": np is not None,
+                "hybrid_query_ready": (
+                    np is not None and _ort is not None and _Tokenizer is not None
+                    and ONNX_MODEL_PATH.exists() and ONNX_TOK_PATH.exists()
+                ),
                 "llm_url": LLM_BASE_URL,
                 "tunnel_url": t_url,
             })
@@ -388,14 +445,15 @@ class TattvaHandler(BaseHTTPRequestHandler):
         length = int(self.headers.get("Content-Length", "0"))
         req = json.loads(self.rfile.read(length).decode("utf-8"))
         top_k = int(req.get("top_k", 5))
+        q_vec = req.get("query_vec") or encode_query_onnx(req.get("query", ""))
         fts_hits = search_records(
             query=req.get("query", ""),
-            top_k=top_k * 2 if req.get("query_vec") else top_k,
+            top_k=top_k * 2 if q_vec else top_k,
             book_id=req.get("book_id") or None,
             commentator=req.get("commentator") or None,
             include_variants=bool(req.get("include_variants", False)),
         )
-        vec_hits = vector_search(req["query_vec"], top_k=top_k * 2) if req.get("query_vec") else []
+        vec_hits = vector_search(q_vec, top_k=top_k * 2) if q_vec else []
         hits = rrf_fuse(fts_hits, vec_hits, top_k=top_k)
         if not hits:
             self.send_json({

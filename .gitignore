@@ -1,4 +1,5 @@
 .venv/
+models/
 .env
 .telegram_chat_id
 current_tunnel_url.txt

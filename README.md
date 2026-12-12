@@ -79,11 +79,13 @@ Empirically audited across **49 PDFs (`4,973` PDF pages → `7,250` logical book
 
 Measured on the **30-query Santmat benchmark** ([`eval/santmat_30_queries.json`](eval/santmat_30_queries.json)) using the zero-ML-RAM `SQLite FTS5` + Hinglish replacement + *Shabdarth* glossary baseline ([`eval/baseline_fts5_report.json`](eval/baseline_fts5_report.json)):
 
-| Bucket | Queries | Hit@5 | Hit@10 | MRR@10 | Avg Latency |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **ALL** | `30` | **`0.733`** | **`0.800`** | `0.483` | **`30.2 ms`** |
-| **Hindi (`hi`)** | `17` | `0.765` | `0.765` | `0.414` | `27.4 ms` |
-| **Hinglish** | `10` | **`0.700`** | **`0.900`** | **`0.545`** | `38.4 ms` |
+| Bucket / Mode | Queries | Hit@5 | Hit@10 | MRR@10 | Notes |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **FTS5 Baseline (`ALL`)** | `30` | `0.733` | `0.800` | `0.483` | `0 MB` ML RAM, `30.2 ms` avg |
+| **Dense Only (`hinglish-embed-small`)** | `30` | `0.733` | `0.833` | `0.563` | `36 MB` INT8 ONNX, `384-dim` |
+| **Hybrid RRF (`FTS5` + Dense)** | `30` | **`0.767`** | **`0.900`** | **`0.579`** | **`+10%` Hit@10, `+0.096` MRR@10** |
+| **Hybrid RRF — Hinglish** | `10` | **`0.800`** | **`0.900`** | **`0.603`** | Up from `0.700` Hit@5 |
+| **Hybrid RRF — English (`en`)** | `3` | **`1.000`** | **`1.000`** | **`1.000`** | Up from `0.667` |
 
 - **Archaic / variant spellings** ([`eval/refusal_and_variant_tests.json`](eval/refusal_and_variant_tests.json)): **5 / 5 passed** (`पुर्ष`, `पुरुष`, `सतसंग`, `सत्संग`, `विन्दु`).
 - **Out-of-scope refusal**: **3 / 4 cleanly refused** (`refused: true`, zero LLM calls).
