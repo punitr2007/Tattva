@@ -13,3 +13,8 @@ structured_records/
 __pycache__/
 *.pyc
 *.log
+_site/
+
+# Local-only evaluation data: it quotes the books word for word
+eval/doubts*.json*
+eval/llm_report.json

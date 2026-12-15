@@ -11,15 +11,34 @@ Creates a single self-contained SQLite database containing:
 import json
 import re
 import sqlite3
+import sys
 import unicodedata
 from pathlib import Path
 
-BASE_DIR = Path("/home/punit/Local_Codebase/Projects/Ideas/Tattva")
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from server import translit  # noqa: E402
+
+BASE_DIR = Path(__file__).resolve().parent.parent
 RECORDS_PATH = BASE_DIR / "structured_records" / "all_records.jsonl"
 GLOSSARY_PATH = BASE_DIR / "structured_records" / "glossary_lexicon.json"
 DB_PATH = BASE_DIR / "tattva.db"
 
 DANDA_RE = re.compile(r"[।॥,;:!?\"'‘’“”()\[\]—–-]+")
+
+
+# Devanagari matras and virama are Unicode marks (M*). unicode61 treats marks as
+# separators unless they are listed, which split words such as "महिमा" into "मह" + "म".
+FTS_SCHEMA = """
+CREATE VIRTUAL TABLE records_fts USING fts5(
+    record_id UNINDEXED,
+    book_title,
+    author,
+    commentator,
+    search_text,
+    tokenize = "unicode61 remove_diacritics 0 categories 'L* N* Co M*'"
+);
+"""
 
 
 def normalize_for_fts(text: str) -> str:
@@ -72,15 +91,6 @@ def main():
         CREATE INDEX idx_records_status ON records(status);
         CREATE INDEX idx_records_commentator ON records(commentator);
 
-        CREATE VIRTUAL TABLE records_fts USING fts5(
-            record_id UNINDEXED,
-            book_title,
-            author,
-            commentator,
-            search_text,
-            tokenize = 'unicode61 remove_diacritics 0'
-        );
-
         CREATE TABLE glossary (
             term TEXT PRIMARY KEY,
             meanings_json TEXT
@@ -90,13 +100,9 @@ def main():
             key TEXT PRIMARY KEY,
             value TEXT
         );
-
-        CREATE TABLE embeddings (
-            record_id TEXT PRIMARY KEY,
-            vec BLOB NOT NULL
-        );
         """
     )
+    cur.executescript(FTS_SCHEMA)
 
     count = 0
     seen_ids = set()
@@ -172,6 +178,10 @@ def main():
                 (term, json.dumps(meanings, ensure_ascii=False)),
             )
 
+    translit.build_table(
+        conn,
+        (" ".join(row) for row in conn.execute("SELECT book_title, verse_text, commentary FROM records")),
+    )
     conn.commit()
     conn.close()
     size_mb = DB_PATH.stat().st_size / (1024 * 1024)

@@ -1,19 +1,17 @@
 #!/usr/bin/env python3
 """
-Zero-PyTorch ONNX Embedder + 30-Query Hybrid Ablation
------------------------------------------------------
+Zero-PyTorch ONNX Embedder
+--------------------------
 Uses `onnxruntime` + `tokenizers` + `numpy` with `rahul27474/hinglish-embed-small`
-(INT8 ONNX, ~36 MB) to:
-1. Embed all primary records in tattva.db into 384-dim normalized float32 vectors.
-2. Benchmark Dense-only and Hybrid (FTS5 + Dense RRF) on eval/santmat_30_queries.json.
-3. Save the embeddings + vector_meta directly into tattva.db.
+(INT8 ONNX, ~36 MB) to split every record in tattva.db into chunks, embed each
+chunk into a normalized 384-dim float32 vector and store them in `chunk_vectors`.
+
+Measure the effect with scripts/eval_doubts.py.
 """
 
-import json
 import sqlite3
 import sys
 import time
-from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
@@ -23,14 +21,12 @@ from tokenizers import Tokenizer
 BASE_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BASE_DIR))
 
-from server.stdlib_server import search_records, rrf_fuse
+from server import chunking
 
 DB_PATH = BASE_DIR / "tattva.db"
 MODEL_DIR = BASE_DIR / "models" / "hinglish-embed-small"
 ONNX_PATH = MODEL_DIR / "onnx" / "model_quantized.onnx"
 TOK_PATH = MODEL_DIR / "tokenizer.json"
-QUERIES_PATH = BASE_DIR / "eval" / "santmat_30_queries.json"
-REPORT_PATH = BASE_DIR / "eval" / "ablation_hinglish_small_report.json"
 
 MAX_LEN = 256
 BATCH_SIZE = 32
@@ -67,122 +63,60 @@ def encode_texts(tok: Tokenizer, sess: ort.InferenceSession, texts, batch_size=B
     return np.vstack(all_vecs)
 
 
-def eval_mode(name, queries, get_hits_fn):
-    stats = defaultdict(lambda: {"n": 0, "hit5": 0, "hit10": 0, "mrr10": 0.0})
-    for q in queries:
-        hits = get_hits_fn(q)
-        top_books = [h["book_id"] for h in hits]
-        expected = set(q["expect_books"])
-        rank = next((idx + 1 for idx, b in enumerate(top_books) if b in expected), None)
-        for bucket in ("ALL", q["lang"]):
-            s = stats[bucket]
-            s["n"] += 1
-            if rank is not None and rank <= 5:
-                s["hit5"] += 1
-            if rank is not None and rank <= 10:
-                s["hit10"] += 1
-                s["mrr10"] += 1.0 / rank
-
-    print(f"\n=== {name} ===")
-    out = {}
-    for bucket in ("ALL", "hi", "hinglish", "en"):
-        s = stats[bucket]
-        if s["n"] == 0:
-            continue
-        row = {
-            "n": s["n"],
-            "hit@5": round(s["hit5"] / s["n"], 3),
-            "hit@10": round(s["hit10"] / s["n"], 3),
-            "mrr@10": round(s["mrr10"] / s["n"], 3),
-        }
-        out[bucket] = row
-        print(f"  {bucket:8s} | n={row['n']:2d} | Hit@5={row['hit@5']:.3f} | Hit@10={row['hit@10']:.3f} | MRR@10={row['mrr@10']:.3f}")
-    return out
+def build_chunks(conn: sqlite3.Connection, encode) -> int:
+    """
+    (Re)create `chunk_vectors`; `encode` maps a list of texts to one vector each.
+    Returns the number of chunks.
+    """
+    keys, texts = [], []
+    for rid, title, verse, commentary in conn.execute(
+        "SELECT record_id, book_title, verse_text, commentary FROM records ORDER BY record_id"
+    ):
+        for seq, chunk in enumerate(chunking.split(chunking.record_text(verse, commentary))):
+            keys.append((rid, seq))
+            texts.append(f"passage: {title} — {chunk}")
+    vectors = encode(texts)
+    conn.execute("DROP TABLE IF EXISTS chunk_vectors")
+    conn.execute("DROP TABLE IF EXISTS embeddings")
+    conn.execute(
+        "CREATE TABLE chunk_vectors (record_id TEXT, seq INTEGER, vec BLOB NOT NULL, "
+        "PRIMARY KEY (record_id, seq))"
+    )
+    conn.executemany(
+        "INSERT INTO chunk_vectors VALUES (?,?,?)",
+        [(rid, seq, np.asarray(v, dtype=np.float32).tobytes()) for (rid, seq), v in zip(keys, vectors)],
+    )
+    return len(keys)
 
 
 def main():
     tok, sess = load_embedder()
+
+    def encode(texts):
+        # Batching texts of similar length avoids wasted padding.
+        order = np.argsort([len(t) for t in texts])
+        sorted_vecs = encode_texts(tok, sess, [texts[i] for i in order])
+        vecs = np.empty_like(sorted_vecs)
+        vecs[order] = sorted_vecs
+        return vecs
+
     conn = sqlite3.connect(str(DB_PATH))
-    conn.row_factory = sqlite3.Row
-    rows = conn.execute(
-        "SELECT record_id, book_id, book_title, verse_text, commentary FROM records WHERE status='primary'"
-    ).fetchall()
-    ids = [r["record_id"] for r in rows]
-    books = [r["book_id"] for r in rows]
-    texts = [
-        f"passage: {r['book_title']} — {(r['verse_text'] + ' ' + r['commentary']).strip()[:700]}"
-        for r in rows
-    ]
-
-    print(f"[INFO] Encoding {len(texts)} primary records with {MODEL_NAME} (ONNX INT8)...")
     t0 = time.perf_counter()
-    embs = encode_texts(tok, sess, texts)
-    enc_sec = round(time.perf_counter() - t0, 1)
-    print(f"[OK] Encoded {embs.shape} in {enc_sec}s")
-
-    # Write to tattva.db
-    conn.executescript(
-        """
-        CREATE TABLE IF NOT EXISTS vector_meta (key TEXT PRIMARY KEY, value TEXT);
-        CREATE TABLE IF NOT EXISTS embeddings (record_id TEXT PRIMARY KEY, vec BLOB NOT NULL);
-        DELETE FROM embeddings;
-        """
-    )
-    conn.executemany(
-        "INSERT INTO embeddings VALUES (?, ?)",
-        [(rid, embs[i].tobytes()) for i, rid in enumerate(ids)],
-    )
+    count = build_chunks(conn, encode)
+    conn.execute("CREATE TABLE IF NOT EXISTS vector_meta (key TEXT PRIMARY KEY, value TEXT)")
     conn.executemany(
         "INSERT OR REPLACE INTO vector_meta VALUES (?, ?)",
         [
             ("model_name", MODEL_NAME),
-            ("dim", str(embs.shape[1])),
+            ("dim", "384"),
             ("dtype", "float32"),
-            ("count", str(len(ids))),
+            ("count", str(count)),
+            ("chunk_chars", str(chunking.CHUNK_CHARS)),
         ],
     )
     conn.commit()
-    print(f"[OK] Wrote {len(ids)} vectors ({embs.shape[1]}-dim float32) to {DB_PATH}")
     conn.close()
-
-    # Evaluate on 30-query benchmark
-    queries = json.loads(QUERIES_PATH.read_text(encoding="utf-8"))
-    q_texts = [f"query: {q['query']}" for q in queries]
-    q_embs = encode_texts(tok, sess, q_texts, batch_size=30)
-
-    def get_dense(idx):
-        sims = embs @ q_embs[idx]
-        top_idx = np.argsort(-sims)[:20]
-        return [{"record_id": ids[i], "book_id": books[i], "score": float(sims[i])} for i in top_idx]
-
-    q_idx_map = {q["id"]: i for i, q in enumerate(queries)}
-
-    dense_metrics = eval_mode(
-        f"Dense Only ({MODEL_NAME})",
-        queries,
-        lambda q: get_dense(q_idx_map[q["id"]])[:10],
-    )
-    hybrid_metrics = eval_mode(
-        f"Hybrid RRF (FTS5 + {MODEL_NAME})",
-        queries,
-        lambda q: rrf_fuse(search_records(q["query"], top_k=20), get_dense(q_idx_map[q["id"]]), top_k=10),
-    )
-
-    REPORT_PATH.write_text(
-        json.dumps(
-            {
-                "model": MODEL_NAME,
-                "records_encoded": len(ids),
-                "encode_seconds": enc_sec,
-                "dense_metrics": dense_metrics,
-                "hybrid_rrf_metrics": hybrid_metrics,
-            },
-            indent=2,
-            ensure_ascii=False,
-        ),
-        encoding="utf-8",
-    )
-    print(f"\nSaved ablation report to {REPORT_PATH}")
+    print(f"[OK] Wrote {count} chunk vectors to {DB_PATH} in {time.perf_counter() - t0:.0f}s")
 
 
 if __name__ == "__main__":

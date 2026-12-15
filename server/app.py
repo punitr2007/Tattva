@@ -19,6 +19,8 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
+from server import stdlib_server, translit
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
@@ -44,6 +46,15 @@ TUNNEL_URL_FILE = BASE_DIR / "current_tunnel_url.txt"
 STATIC_DIR = Path(__file__).resolve().parent / "static"
 
 app = FastAPI(title="Tattva Spiritual Library RAG", version="1.1.0")
+if stdlib_server.CORS_ORIGINS:
+    from fastapi.middleware.cors import CORSMiddleware
+
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=sorted(stdlib_server.CORS_ORIGINS),
+        allow_methods=["GET", "POST"],
+        allow_headers=["Content-Type"],
+    )
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
 TOKEN_RE = re.compile(r"[\u0900-\u097fA-Za-z0-9]+")
@@ -142,12 +153,19 @@ def expand_query_tokens(conn: sqlite3.Connection, query: str) -> List[str]:
         if t and t not in expanded:
             expanded.append(t)
 
+    converted = translit.transliterate(conn, query)[1]
+
     for tok in tokens:
         mapped = HINGLISH_MAP.get(tok.lower())
         if mapped:
             for m_tok in mapped:
                 add_tok(m_tok)
-        else:
+        elif tok.lower() in converted:
+            if tok.lower() not in translit.FUNCTION_WORDS:
+                for word in converted[tok.lower()]:
+                    if word not in STOPWORDS:
+                        add_tok(word)
+        elif not (converted and tok.lower() in translit.FUNCTION_WORDS):
             add_tok(tok)
 
     # Expand from book-derived Shabdarth glossary
@@ -202,63 +220,7 @@ def search_records(
         conn.close()
 
 
-def call_llm_synthesis(query: str, hits: List[Dict]) -> Dict:
-    if not hits:
-        return {"explanation": "No matching passages found in the library.", "cited_ids": []}
-
-    context_blocks = []
-    for h in hits:
-        pages_str = ", ".join(h["printed_pages"][:4])
-        snippet = (h["verse_text"] + "\n" + h["commentary"]).strip()[:900]
-        context_blocks.append(
-            f"[{h['record_id']}] ({h['book_title']} | {h['commentator']} | pp. {pages_str}):\n{snippet}"
-        )
-
-    system_prompt = (
-        "You are Tattva, a grounded spiritual scripture assistant. "
-        "Answer ONLY using the provided passage records. NEVER invent or alter quotes. "
-        "Match the user's language (Hindi or English) and return strict JSON: "
-        "{\"cited_ids\": [\"...\"], \"explanation\": \"...\"}."
-    )
-    user_prompt = f"Question: {query}\n\nPassages:\n" + "\n\n".join(context_blocks)
-
-    payload = json.dumps({
-        "model": LLM_MODEL,
-        "temperature": 0.1,
-        "max_tokens": 450,
-        "messages": [
-            {"role": "system", "content": system_prompt},
-            {"role": "user", "content": user_prompt},
-        ],
-    }).encode("utf-8")
-
-    req = urllib.request.Request(
-        f"{LLM_BASE_URL.rstrip('/')}/chat/completions",
-        data=payload,
-        headers={
-            "Content-Type": "application/json",
-            "Authorization": f"Bearer {LLM_API_KEY}",
-        },
-        method="POST",
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=45) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-            content = data["choices"][0]["message"]["content"].strip()
-            m = re.search(r"\{.*\}", content, re.S)
-            if m:
-                parsed = json.loads(m.group(0))
-                return {
-                    "explanation": parsed.get("explanation", content),
-                    "cited_ids": parsed.get("cited_ids", [h["record_id"] for h in hits[:2]]),
-                }
-            return {"explanation": content, "cited_ids": [h["record_id"] for h in hits[:2]]}
-    except Exception as exc:
-        return {
-            "explanation": f"Local AI endpoint ({LLM_BASE_URL}) is currently offline ({exc}). Showing verbatim retrieved passages below.",
-            "cited_ids": [h["record_id"] for h in hits],
-            "llm_offline": True,
-        }
+call_llm_synthesis = stdlib_server.call_llm_synthesis
 
 
 @app.get("/")
@@ -301,7 +263,12 @@ def get_filters():
             ).fetchall()
         ]
         total = conn.execute("SELECT COUNT(*) FROM records").fetchone()[0]
-        return {"total_records": total, "books": books, "commentators": commentators}
+        return {
+            "total_records": total,
+            "books": books,
+            "commentators": commentators,
+            "commentator_counts": stdlib_server.commentator_counts(conn),
+        }
     finally:
         conn.close()
 
@@ -358,6 +325,7 @@ def query_library(req: QueryRequest):
         commentator=req.commentator or None,
         include_variants=req.include_variants,
     )
+    stdlib_server.attach_passages(req.query, hits)
     if not hits:
         return {
             "query": req.query,
@@ -376,12 +344,14 @@ def query_library(req: QueryRequest):
         "llm_offline": False,
     }
     cited_set = set(llm_res["cited_ids"])
-    cited_records = [h for h in hits if h["record_id"] in cited_set] or hits
+    cited_records = [h for h in hits if h["record_id"] in cited_set] + [h for h in hits if h["record_id"] not in cited_set]
     return {
         "query": req.query,
         "refused": False,
         "ai_explanation": llm_res["explanation"],
         "llm_offline": llm_res.get("llm_offline", False),
         "citations": cited_records,
+        "cited_ids": llm_res["cited_ids"],
+        "sources": llm_res.get("sources", []),
         "all_hits": hits,
     }

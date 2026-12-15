@@ -4,11 +4,11 @@
 -------------------------------------------------------
 Compares sentence-transformers models (e.g. rahul27474/hinglish-embed-small,
 intfloat/multilingual-e5-small, BAAI/bge-m3) against the FTS5 baseline on
-eval/santmat_30_queries.json. Optionally populates tattva.db `embeddings`.
+eval/santmat_30_queries.json.
 
 Usage (on laptop with sentence-transformers installed):
   python3 scripts/ablate_embeddings.py --model rahul27474/hinglish-embed-small
-  python3 scripts/ablate_embeddings.py --model BAAI/bge-m3 --write-db
+  python3 scripts/ablate_embeddings.py --model BAAI/bge-m3
 """
 
 import argparse
@@ -28,7 +28,6 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", required=True, help="Hugging Face sentence-transformers model ID")
     parser.add_argument("--batch-size", type=int, default=64)
-    parser.add_argument("--write-db", action="store_true", help="Write vectors into tattva.db embeddings table")
     parser.add_argument("--max-chars", type=int, default=900)
     args = parser.parse_args()
 
@@ -98,29 +97,6 @@ def main():
             f"  {bucket:8s} | n={s['n']:2d} | Hit@5={s['hit5']/s['n']:.3f} | "
             f"Hit@10={s['hit10']/s['n']:.3f} | MRR@10={s['mrr10']/s['n']:.3f}"
         )
-
-    if args.write_db:
-        conn.executescript(
-            """
-            CREATE TABLE IF NOT EXISTS vector_meta (key TEXT PRIMARY KEY, value TEXT);
-            CREATE TABLE IF NOT EXISTS embeddings (record_id TEXT PRIMARY KEY, vec BLOB NOT NULL);
-            DELETE FROM embeddings;
-            """
-        )
-        conn.executemany(
-            "INSERT INTO embeddings VALUES (?, ?)",
-            [(rid, embs[i].tobytes()) for i, rid in enumerate(ids)],
-        )
-        conn.executemany(
-            "INSERT OR REPLACE INTO vector_meta VALUES (?, ?)",
-            [
-                ("model_name", args.model),
-                ("dim", str(embs.shape[1])),
-                ("dtype", "float32"),
-            ],
-        )
-        conn.commit()
-        print(f"[OK] Wrote {len(ids)} vectors ({embs.shape[1]}-dim) to {DB_PATH}")
 
     conn.close()
 
