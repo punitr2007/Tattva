@@ -164,6 +164,14 @@ cd ~/tattva
 
 ---
 
+## AI explanation (optional)
+
+The explanation is written by a local model through any OpenAI-style endpoint (LM Studio, llama.cpp). The model gets the best four passages, cut to 700 characters each and numbered, and must cite them as `[1]`, `[2]`; the screen turns each mark into a link to that page. Settings (environment variables): `TATTVA_LLM_URL`, `TATTVA_LLM_MODEL`, `TATTVA_LLM_TIMEOUT` (180 s), `TATTVA_LLM_MAX_TOKENS` (700), `TATTVA_LLM_PASSAGES` (4), `TATTVA_LLM_CHARS` (700).
+
+Compare models on your own machine with `python scripts/eval_llm.py --models <id> ... --url http://127.0.0.1:1234/v1`. On a laptop with a 4 GB GPU and six dev questions: `qwen/qwen3-4b-2507` answered 6 of 6 in 20 s on average, every answer cited a passage, none quoted words missing from the passages. `google/gemma-4-e4b` took 51 s and left 4 of 6 empty. `qwen/qwen3.5-9b` took about 90 s and spent its token limit on hidden thinking, so it returned nothing. Even the best of them is a small model: it can repeat itself, answer an English question in Hindi, or over-state a passage, which is why the screen labels its text and puts the book passages next to it.
+
+To use the laptop's model from the phone over USB: `adb reverse tcp:1234 tcp:1234`, and start the phone's server with `TATTVA_LLM_URL=http://127.0.0.1:1234/v1`.
+
 ## Screen on GitHub Pages (optional)
 
 GitHub Pages can only host static files, so it hosts the **screen** and never the books. The page asks for the address of your own Tattva server (for example the Cloudflare tunnel URL of the Mi A2) and talks to it from the browser.
