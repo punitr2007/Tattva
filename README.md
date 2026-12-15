@@ -66,9 +66,9 @@ Empirically audited across **49 PDFs (`4,973` PDF pages → `7,250` logical book
 - **Dual Server Modes**:
   - **Desktop / Cloud**: [`server/app.py`](server/app.py) (`FastAPI` + `uvicorn`)
   - **Edge / Mi A2 (Termux)**: [`server/stdlib_server.py`](server/stdlib_server.py) (zero third-party dependencies, `~20 MB` RAM, auto-accelerated `SQLiteVectorStore` + `RRF` fusion)
-- **Citation-Locked Chat & Reader UI**: Single-file responsive frontend ([`server/static/index.html`](server/static/index.html)) with:
+- **Citation-Locked Chat & Reader UI**: Responsive frontend ([`server/static/index.html`](server/static/index.html), self-hosted fonts in `server/static/fonts/`) with:
   - Distinct **`[AI Explanation]`**, **`[Verse]`**, and **`[Book Commentary]`** cards
-  - **Dark / Parchment** reading theme toggle
+  - **Light / Dark** reading theme (follows the device until changed)
   - Clickable citation pills, **Read Surrounding Context** modal, and **शब्दार्थ Glossary** lookup
   - Book & commentator filters + Hinglish → Devanagari query expansion + out-of-scope refusal gate
 - **Mi A2 + Cloudflared + Telegram Bot**: One-command Termux launchers ([`deploy/start_mi_a2.sh`](deploy/start_mi_a2.sh) & [`deploy/shortcuts/`](deploy/shortcuts/)) and [`scripts/tunnel_telegram_bot.py`](scripts/tunnel_telegram_bot.py) supporting `/url`, `/status`, and `/ask <question>`.
@@ -163,6 +163,21 @@ cd ~/tattva
 - Pushes the live `https://*.trycloudflare.com` URL to Telegram and supports `/url`, `/status`, and `/ask <question>`.
 
 ---
+
+## Screen on GitHub Pages (optional)
+
+GitHub Pages can only host static files, so it hosts the **screen** and never the books. The page asks for the address of your own Tattva server (for example the Cloudflare tunnel URL of the Mi A2) and talks to it from the browser.
+
+1. In the repo, open **Settings → Pages** and set **Source** to **GitHub Actions**. Each push that changes `server/static/` then publishes the screen to `https://<user>.github.io/Tattva/`.
+2. Start the server so it accepts that page:
+
+```bash
+TATTVA_CORS_ORIGINS=https://<user>.github.io .venv/bin/python -m server.stdlib_server
+```
+
+3. Open the Pages address, choose **Connect a server** and paste the server's `https://` address.
+
+`TATTVA_CORS_ORIGINS` takes a comma-separated list of page addresses; without it the server accepts only its own page. Anyone who has your server's address can search your library, so share the tunnel address only with people you trust. Preview the build with `scripts/build_pages.sh`, which writes `_site/`.
 
 ## Embedding Ablation (Optional Dense Vectors)
 

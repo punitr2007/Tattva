@@ -1,405 +1,568 @@
 <!DOCTYPE html>
-<html lang="hi" data-theme="dark">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tattva — सन्तमत ग्रन्थ संवाद एवं शोध</title>
-  <style>
-    :root[data-theme="dark"] {
-      --bg: #0d1017; --surface: #151923; --surface-2: #1c2230; --border: #283044;
-      --text: #eef1f8; --muted: #98a2b3; --accent: #f59e0b; --accent-soft: #f59e0b22;
-      --verse-bg: #1a1f2d; --comm-bg: #131722; --ai-bg: #10241f; --ai-border: #1e4d41;
-      --blue: #60a5fa; --blue-soft: #3b82f622; --green: #34d399; --green-soft: #10b98122;
-      --user-bg: #232b3e;
-    }
-    :root[data-theme="parchment"] {
-      --bg: #f6f1e7; --surface: #fffdf8; --surface-2: #f1eadc; --border: #dfd3bd;
-      --text: #261e16; --muted: #6f6254; --accent: #b45309; --accent-soft: #d977061f;
-      --verse-bg: #fbf6ec; --comm-bg: #f8f3e8; --ai-bg: #eef7f2; --ai-border: #b6dec9;
-      --blue: #1d4ed8; --blue-soft: #2563eb1a; --green: #047857; --green-soft: #10b9811f;
-      --user-bg: #ede3d2;
-    }
-    * { box-sizing: border-box; }
-    html, body { height: 100%; margin: 0; }
-    body {
-      display: flex; flex-direction: column;
-      font-family: system-ui, -apple-system, "Noto Sans Devanagari", sans-serif;
-      background: var(--bg); color: var(--text); line-height: 1.6;
-    }
-    header {
-      padding: 12px 18px; border-bottom: 1px solid var(--border); background: var(--surface);
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
-      position: sticky; top: 0; z-index: 20;
-    }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .brand-mark {
-      width: 32px; height: 32px; border-radius: 8px; background: var(--accent); color: #111;
-      display: grid; place-items: center; font-weight: 800; font-size: 1.05rem;
-    }
-    .brand h1 { margin: 0; font-size: 1.05rem; letter-spacing: 0.01em; }
-    .brand small { display: block; font-size: 0.74rem; color: var(--muted); }
-    .hdr-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .pill-stat {
-      font-size: 0.76rem; color: var(--muted); background: var(--surface-2);
-      border: 1px solid var(--border); padding: 4px 10px; border-radius: 999px;
-    }
-    button.icon-btn {
-      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
-      border-radius: 8px; padding: 6px 10px; font-size: 0.82rem; cursor: pointer;
-    }
-    button.icon-btn:hover { border-color: var(--accent); }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tattva — सन्तमत के ग्रन्थ</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d5fbf' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='2.5' fill='%231d5fbf'/%3E%3Cpath d='M7 7a7 7 0 0 0 0 10M17 7a7 7 0 0 1 0 10M3.5 4a12 12 0 0 0 0 16M20.5 4a12 12 0 0 1 0 16'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="static/fonts/fonts.css">
+<script>
+  // Before first paint, so a saved theme does not flash.
+  var saved = localStorage.getItem('tattva_theme');
+  document.documentElement.dataset.theme =
+    saved ? (saved === 'dark' ? 'dark' : 'light') : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script>
+<style>
+  :root {
+    --ground: #f2f4f7; --surface: #fff; --raised: #e8ebf0; --border: #dfe3e9; --rule: #eceff3; --control: #c9ced6;
+    --text: #0a0a0a; --muted: #59616b; --hue: #1d5fbf; --primary: #141414; --on-primary: #fff;
+    --ui: "Mukta", "Noto Sans Devanagari", system-ui, sans-serif;
+    --book: "Tiro Devanagari Hindi", "Noto Serif Devanagari", serif;
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    --ground: #000; --surface: #111; --raised: #222; --border: #2a2a2a; --rule: #1f1f1f; --control: #4a4a4a;
+    --text: #f4f4f4; --muted: #b0b0b0; --hue: #7fb0f5; --primary: #fff; --on-primary: #000;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-padding: 64px 0 160px; }
+  body { margin: 0; background: var(--ground); color: var(--text); font: 400 15px/1.55 var(--ui); }
+  h1, h2, h3, p, ol, ul, dl, dd { margin: 0; }
+  ol, ul { padding: 0; list-style: none; }
+  button, input, select { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--hue); outline-offset: 2px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-    .layout {
-      flex: 1; display: flex; flex-direction: column; max-width: 960px; width: 100%;
-      margin: 0 auto; padding: 12px 14px 18px; overflow: hidden;
-    }
-    .filters-bar {
-      display: grid; grid-template-columns: 1fr 1fr auto auto; gap: 8px; margin-bottom: 12px;
-    }
-    @media (max-width: 720px) { .filters-bar { grid-template-columns: 1fr 1fr; } }
-    select, input[type="text"] {
-      background: var(--surface); color: var(--text); border: 1px solid var(--border);
-      border-radius: 8px; padding: 8px 10px; font-size: 0.88rem; min-width: 0;
-    }
-    label.toggle {
-      display: flex; align-items: center; gap: 6px; font-size: 0.82rem; color: var(--muted);
-      background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px;
-      cursor: pointer; white-space: nowrap;
-    }
+  .btn {
+    min-height: 36px; padding: 6px 14px; border: 1px solid var(--control); border-radius: 6px;
+    background: var(--surface); cursor: pointer; font-weight: 500; line-height: 1.3;
+  }
+  .btn:hover { border-color: var(--text); }
+  .btn:active { transform: translateY(1px); }
+  .btn.primary { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+  .btn:disabled { opacity: .55; cursor: wait; }
+  .link { border: 0; background: none; padding: 6px 0; min-height: 32px; cursor: pointer; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--control); }
+  .link:hover { text-decoration-color: currentColor; }
 
-    #chatFeed {
-      flex: 1; overflow-y: auto; padding-right: 4px; display: flex; flex-direction: column; gap: 14px;
-    }
-    .welcome {
-      background: var(--surface); border: 1px dashed var(--border); border-radius: 12px;
-      padding: 18px; text-align: center; margin: 12px 0;
-    }
-    .welcome h2 { margin: 0 0 6px; font-size: 1.08rem; color: var(--accent); }
-    .welcome p { margin: 0 0 14px; font-size: 0.88rem; color: var(--muted); }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
-    .chip {
-      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
-      padding: 6px 12px; border-radius: 999px; font-size: 0.82rem; cursor: pointer;
-    }
-    .chip:hover { border-color: var(--accent); color: var(--accent); }
+  .bar { position: sticky; top: 0; z-index: 5; background: var(--ground); border-bottom: 1px solid var(--border); }
+  .column { width: 100%; max-width: 1136px; margin: 0 auto; padding: 0 24px; }
+  .bar .column { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 52px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; color: inherit; text-decoration: none; }
+  .brand svg { width: 22px; height: 22px; color: var(--hue); }
+  .bar nav { display: flex; gap: 6px; }
+  .bar .btn { border-color: transparent; background: none; padding: 6px 10px; }
+  .bar .btn:hover { background: var(--raised); }
 
-    .msg-user {
-      align-self: flex-end; max-width: 82%; background: var(--user-bg);
-      border: 1px solid var(--border); padding: 10px 14px; border-radius: 14px 14px 4px 14px;
-      font-size: 0.95rem;
-    }
-    .msg-assistant { display: flex; flex-direction: column; gap: 10px; }
+  /* Every two-column row on the screen uses this one split. */
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; align-items: start; }
 
-    .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-      padding: 14px 16px; transition: border-color 0.2s;
-    }
-    .card.highlight { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
-    .ai-card { background: var(--ai-bg); border-color: var(--ai-border); }
+  #home { padding-top: 56px; padding-bottom: 40px; }
+  #home h1 { font-size: 32px; line-height: 1.3; font-weight: 700; margin-bottom: 8px; }
+  #home .lead { color: var(--muted); max-width: 60ch; margin-bottom: 24px; }
+  .samples { margin-top: 24px; border-top: 1px solid var(--border); }
+  .samples button {
+    display: block; width: 100%; text-align: left; border: 0; border-bottom: 1px solid var(--border); background: none;
+    padding: 12px 0; cursor: pointer; font-size: 17px;
+  }
+  .samples button:hover { color: var(--hue); }
 
-    .badge {
-      display: inline-block; font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
-      padding: 2px 8px; border-radius: 999px; margin-bottom: 6px; letter-spacing: 0.04em;
-    }
-    .badge-ai { background: var(--green-soft); color: var(--green); }
-    .badge-verse { background: var(--accent-soft); color: var(--accent); }
-    .badge-comm { background: var(--blue-soft); color: var(--blue); }
+  .shelf { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px 8px; }
+  .shelf h2 { font-size: 16px; font-weight: 700; }
+  .shelf p { color: var(--muted); font-size: 13px; margin-bottom: 8px; }
+  .shelf ul button {
+    display: flex; justify-content: space-between; gap: 12px; align-items: baseline; width: 100%; text-align: left;
+    border: 0; border-top: 1px solid var(--rule); background: none; padding: 10px 0; cursor: pointer;
+  }
+  .shelf ul button span:last-child { font-variant-numeric: tabular-nums; color: var(--muted); }
+  .shelf ul button:hover span:first-child { text-decoration: underline; text-underline-offset: 4px; }
+  .shelf ul button[aria-pressed="true"] { color: var(--hue); font-weight: 700; }
 
-    .cite-hdr {
-      display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
-      flex-wrap: wrap; font-size: 0.83rem; color: var(--muted); margin-bottom: 8px;
-    }
-    .cite-hdr strong { color: var(--text); font-size: 0.92rem; }
-    .cite-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-    .cite-pill {
-      font-size: 0.74rem; padding: 2px 8px; border-radius: 6px; cursor: pointer;
-      background: var(--surface-2); border: 1px solid var(--border); color: var(--accent);
-    }
+  .books { grid-column: 1 / -1; margin-top: 16px; }
+  .offline .books { display: none; }
+  .about { grid-column: 1 / -1; margin-top: 16px; display: none; }
+  .offline .about { display: block; }
+  .about h2 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+  .about ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+  .about li { border-top: 1px solid var(--border); padding-top: 10px; max-width: 40ch; }
+  .about b { display: block; font-size: 17px; font-weight: 700; margin-bottom: 2px; }
+  .shelf .btn { margin: 8px 0 12px; }
+  .books h2 { font-size: 16px; font-weight: 700; }
+  .books p { color: var(--muted); font-size: 13px; margin-bottom: 8px; }
+  .books ul { columns: 3 260px; column-gap: 24px; }
+  .books li { break-inside: avoid; }
+  .books button { display: block; width: 100%; text-align: left; border: 0; border-top: 1px solid var(--border); background: none; padding: 8px 0; cursor: pointer; line-height: 1.4; }
+  .books button:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .books button[aria-pressed="true"] { color: var(--hue); font-weight: 700; }
 
-    .verse-box {
-      background: var(--verse-bg); padding: 11px 13px; border-left: 3px solid var(--accent);
-      border-radius: 6px; white-space: pre-wrap; margin-bottom: 10px;
-      font-family: "Noto Serif Devanagari", Georgia, serif; font-size: 1rem;
-    }
-    .comm-box {
-      background: var(--comm-bg); padding: 10px 12px; border-left: 3px solid var(--blue);
-      border-radius: 6px; white-space: pre-wrap; font-size: 0.92rem;
-    }
-    .gloss-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
-    .gloss-chip {
-      font-size: 0.78rem; background: var(--surface-2); border: 1px solid var(--border);
-      padding: 2px 8px; border-radius: 6px;
-    }
-    .card-footer {
-      display: flex; justify-content: space-between; align-items: center; margin-top: 8px;
-      font-size: 0.76rem; color: var(--muted);
-    }
+  .composer { display: flex; flex-direction: column; gap: 8px; }
+  .ask { display: flex; gap: 8px; }
+  .ask input {
+    flex: 1; min-width: 0; height: 48px; padding: 0 14px; font-size: 17px;
+    background: var(--surface); border: 1px solid var(--control); border-radius: 6px;
+  }
+  .ask .btn { height: 48px; padding: 0 22px; }
+  .options { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .options select { height: 36px; max-width: 100%; padding: 0 8px; background: var(--surface); border: 1px solid var(--control); border-radius: 6px; }
+  #bookFilter, #commFilter { width: 250px; }
+  .options label.check { display: flex; align-items: center; gap: 8px; min-height: 36px; margin-left: auto; cursor: pointer; }
+  .check input { width: 16px; height: 16px; accent-color: var(--primary); }
+  #dock { position: sticky; bottom: 0; z-index: 4; background: var(--ground); border-top: 1px solid var(--border); padding: 12px 0 16px; }
 
-    .composer {
-      display: flex; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border);
-    }
-    .composer input { flex: 1; padding: 11px 14px; font-size: 0.96rem; }
-    button.primary {
-      background: var(--accent); color: #111; font-weight: 700; border: none;
-      border-radius: 8px; padding: 0 18px; cursor: pointer; font-size: 0.94rem;
-    }
-    button.primary:disabled { opacity: 0.6; cursor: wait; }
+  .turn { padding-top: 32px; padding-bottom: 32px; }
+  .turn + .turn { border-top: 1px solid var(--border); }
+  .question { font-size: 24px; line-height: 1.35; font-weight: 700; overflow-wrap: anywhere; }
+  .scope { color: var(--muted); font-size: 13px; margin: 2px 0 20px; }
+  .main { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 
-    /* Context Modal */
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.65); display: none;
-      align-items: center; justify-content: center; padding: 16px; z-index: 50;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-      max-width: 760px; width: 100%; max-height: 82vh; display: flex; flex-direction: column;
-    }
-    .modal-hdr {
-      padding: 12px 16px; border-bottom: 1px solid var(--border);
-      display: flex; justify-content: space-between; align-items: center;
-    }
-    .modal-body { padding: 14px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
-  </style>
+  .answer { max-width: 68ch; margin-bottom: 12px; }
+  .answer h2 { font-size: 16px; font-weight: 700; }
+  .answer .by { color: var(--muted); font-size: 13px; margin-bottom: 8px; }
+  .ref { border: 0; background: none; padding: 0 2px; font: inherit; font-size: .85em; font-weight: 700; color: var(--hue); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .answer .text { white-space: pre-line; font-size: 17px; line-height: 1.65; }
+  .notice { background: var(--raised); border-radius: 6px; padding: 10px 14px; }
+
+  /* A leaf holds only the book's own words. */
+  .leaf {
+    display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; padding: 20px 24px 12px 16px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+  }
+  .leaf.lit { border-color: var(--hue); outline: 1px solid var(--hue); }
+  .folio { text-align: right; }
+  .folio span { display: block; font-size: 12px; color: var(--muted); }
+  .folio b { display: block; font-size: 32px; line-height: 1.2; font-weight: 700; color: var(--hue); font-variant-numeric: tabular-nums; }
+  .leaf h3 { font-size: 15px; font-weight: 700; line-height: 1.4; }
+  .leaf .who { color: var(--muted); font-size: 13px; margin-bottom: 12px; }
+  .part { font-size: 12px; color: var(--muted); margin: 14px 0 4px; }
+  .words { font-family: var(--book); font-size: 18px; line-height: 1.8; white-space: pre-line; max-width: 62ch; overflow-wrap: anywhere; }
+  .words.verse { padding-left: 20px; }
+  .meanings { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 4px 16px; margin-top: 12px; font-size: 14px; }
+  .meanings dt { display: inline; font-weight: 700; }
+  .meanings dd { display: inline; color: var(--muted); }
+  .leaf .actions { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 8px; }
+
+  .index { position: sticky; top: 76px; max-height: calc(100vh - 240px); overflow: auto; }
+  .index h2 { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+  .index button {
+    display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 10px; width: 100%; text-align: left;
+    border: 0; border-top: 1px solid var(--border); background: none; padding: 10px 0; cursor: pointer;
+  }
+  .index b { color: var(--hue); font-variant-numeric: tabular-nums; text-align: right; }
+  .index small { display: block; color: var(--muted); font-size: 12px; }
+  .index button:hover span { text-decoration: underline; text-underline-offset: 4px; }
+
+  .bone { height: 14px; background: var(--raised); border-radius: 3px; margin: 10px 0; }
+
+  dialog { width: min(760px, calc(100vw - 24px)); max-height: 86vh; padding: 0; border: 1px solid var(--border); border-radius: 8px; background: var(--ground); color: var(--text); box-shadow: 0 12px 32px rgba(0,0,0,.25); }
+  dialog[open] { display: flex; flex-direction: column; }
+  dialog::backdrop { background: rgba(0,0,0,.55); }
+  .dlg-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+  .dlg-head h2 { font-size: 16px; font-weight: 700; }
+  .dlg-body { overflow: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  .dlg-body > * { flex: none; }
+  pre { margin: 0; padding: 10px 14px; background: var(--raised); border-radius: 6px; overflow-x: auto; font-size: 13px; }
+  code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .92em; }
+  label[for] { font-weight: 500; }
+  .term { border-top: 1px solid var(--border); padding-top: 10px; }
+  .term b { font-family: var(--book); font-weight: 400; font-size: 19px; }
+
+  @media (max-width: 860px) {
+    .split { grid-template-columns: minmax(0, 1fr); }
+    .index { display: none; }
+  }
+  @media (max-width: 560px) {
+    .column { padding: 0 16px; }
+    #home { padding-top: 28px; }
+    #home h1 { font-size: 26px; }
+    .question { font-size: 21px; }
+    .options select { flex: 1 1 100%; width: 100%; height: 44px; }
+    .options #topK { flex: 1; width: auto; }
+    .options label.check { min-height: 44px; }
+    #dock .options { display: none; }
+    .leaf { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 16px 16px 10px; }
+    .folio { text-align: left; display: flex; align-items: baseline; gap: 8px; }
+    .folio b { font-size: 24px; }
+    .btn, .link { min-height: 44px; }
+    .wide { display: none; }
+    .bar nav { gap: 0; }
+    .bar .btn { padding: 6px 8px; }
+  }
+</style>
 </head>
 <body>
-  <header>
-    <div class="brand">
-      <div class="brand-mark">त</div>
+<header class="bar">
+  <div class="column">
+    <a class="brand" href="./">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M7 7a7 7 0 0 0 0 10M17 7a7 7 0 0 1 0 10M3.5 4a12 12 0 0 0 0 16M20.5 4a12 12 0 0 1 0 16"/></svg>
+      <span>Tattva</span>
+    </a>
+    <nav>
+      <button class="btn" id="glossBtn" type="button">शब्दार्थ<span class="wide"> glossary</span></button>
+      <button class="btn" id="themeBtn" type="button"></button>
+      <button class="btn" id="serverBtn" type="button">Server</button>
+      <button class="btn" id="newBtn" type="button" hidden>New<span class="wide"> question</span></button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div id="feed" aria-live="polite"></div>
+
+  <section id="home" class="column split">
+    <div>
+      <h1>संतमत के ग्रन्थों से पूछिए</h1>
+      <p class="lead">Ask in Hindi, English or Hinglish. The answer comes with the book's own words and the printed page they are on.</p>
+      <div id="homeSlot">
+        <form id="composer" class="composer">
+          <div class="ask">
+            <input id="queryInput" type="text" aria-label="Your question" placeholder="अपना प्रश्न लिखिए" enterkeyhint="search" autocomplete="off">
+            <button class="btn primary" id="askBtn">Ask</button>
+          </div>
+          <div class="options">
+            <select id="bookFilter" aria-label="Book"><option value="">All books</option></select>
+            <select id="commFilter" aria-label="Author"><option value="">All authors</option></select>
+            <select id="topK" aria-label="Number of passages">
+              <option value="4">4 passages</option>
+              <option value="6" selected>6 passages</option>
+              <option value="10">10 passages</option>
+            </select>
+            <label class="check"><input type="checkbox" id="useLlm" checked> AI explanation</label>
+          </div>
+        </form>
+      </div>
+      <ul class="samples">
+        <li><button type="button" lang="hi">नादानुसंधान क्या है?</button></li>
+        <li><button type="button" lang="hi">मन को कैसे रोकें?</button></li>
+        <li><button type="button">dhyan aur bindu dhyan ki vidhi</button></li>
+        <li><button type="button">What is Surat Shabd Yoga?</button></li>
+      </ul>
+    </div>
+    <aside class="shelf">
+      <h2>In the library</h2>
+      <p id="stats">Opening the books…</p>
+      <ul id="authors"></ul>
+    </aside>
+    <div class="about">
+      <h2>How it works</h2>
+      <ul>
+        <li><b>The books answer.</b> Every result is a passage from a Santmat book, with the book's name and the printed page it is on.</li>
+        <li><b>The AI is optional.</b> When it is on, its explanation is labelled and written only from the passages found.</li>
+        <li><b>The library stays with you.</b> The books live on your own computer or phone. This page only shows them.</li>
+      </ul>
+    </div>
+    <div class="books">
+      <h2>Books</h2>
+      <p>Pick one to search only inside it.</p>
+      <ul id="books" lang="en"></ul>
+    </div>
+  </section>
+
+</main>
+
+<div id="dock" hidden><div class="column split"><div id="dockSlot"></div></div></div>
+
+<dialog id="dialog" aria-labelledby="dlgTitle">
+  <div class="dlg-head">
+    <h2 id="dlgTitle"></h2>
+    <button class="btn" type="button" id="dlgClose">Close</button>
+  </div>
+  <div class="dlg-body" id="dlgBody"></div>
+</dialog>
+
+<script>
+  const $ = id => document.getElementById(id);
+  const feed = $('feed'), dialog = $('dialog'), dlgBody = $('dlgBody');
+  let turns = 0;
+
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  // The screen can be hosted apart from the books (GitHub Pages): this is the address of the Tattva server.
+  let API = localStorage.getItem('tattva_api') || '';
+  const getJSON = async (path, options) => {
+    const res = await fetch(API + path, options);
+    if (!res.ok) throw new Error(res.status);
+    return res.json();
+  };
+
+  function showTheme() {
+    $('themeBtn').textContent = document.documentElement.dataset.theme === 'dark' ? 'Light' : 'Dark';
+  }
+  $('themeBtn').onclick = () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem('tattva_theme', next);
+    showTheme();
+  };
+  showTheme();
+
+  async function loadLibrary() {
+    try {
+      const [filters, health] = await Promise.all([getJSON('/api/filters'), getJSON('/api/health')]);
+      const n = v => Number(v).toLocaleString('en-IN');
+      $('stats').textContent = `${n(filters.books.length)} books, ${n(health.total_records)} passages, ${n(health.glossary_terms)} word meanings`;
+      for (const b of filters.books) $('bookFilter').add(new Option(b.book_title, b.book_id));
+      // "14. Title" is a shelf number, not part of the name.
+      const bare = title => title.replace(/^\d+[.-]\s*/, '');
+      $('books').innerHTML = [...filters.books].sort((a, b) => bare(a.book_title).localeCompare(bare(b.book_title))).map(b =>
+        `<li><button type="button" data-book="${esc(b.book_id)}" aria-pressed="false">${esc(bare(b.book_title))}</button></li>`
+      ).join('');
+      for (const c of filters.commentators) $('commFilter').add(new Option(c, c));
+      $('authors').innerHTML = (filters.commentator_counts || []).map(([name, count]) =>
+        `<li><button type="button" data-author="${esc(name)}" aria-pressed="false"><span>${esc(name)}</span><span>${n(count)}</span></button></li>`
+      ).join('');
+    } catch {
+      $('home').classList.add('offline');
+      document.querySelector('.shelf').innerHTML = `<h2>No library connected</h2>
+        <p>${API ? `${esc(new URL(API).host)} did not answer.` : 'This page shows the screen only. The books stay on your own Tattva server.'}</p>
+        <button type="button" class="btn primary" id="connectBtn">Connect a server</button>`;
+      $('connectBtn').onclick = openServer;
+    }
+  }
+
+  // The two lists on the home screen show what the two menus have chosen.
+  function markPicks() {
+    for (const b of $('authors').querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.author === $('commFilter').value));
+    for (const b of $('books').querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.book === $('bookFilter').value));
+  }
+  $('commFilter').onchange = $('bookFilter').onchange = markPicks;
+  $('books').onclick = e => {
+    const button = e.target.closest('button');
+    if (!button) return;
+    $('bookFilter').value = button.getAttribute('aria-pressed') === 'true' ? '' : button.dataset.book;
+    markPicks();
+    $('queryInput').focus();
+  };
+  $('authors').onclick = e => {
+    const button = e.target.closest('button');
+    if (!button) return;
+    $('commFilter').value = button.getAttribute('aria-pressed') === 'true' ? '' : button.dataset.author;
+    markPicks();
+    $('queryInput').focus();
+  };
+  document.querySelector('.samples').onclick = e => {
+    const button = e.target.closest('button');
+    if (button) ask(button.textContent);
+  };
+
+  function setMode(asking) {
+    $('home').hidden = asking;
+    $('newBtn').hidden = !asking;
+    $('dock').hidden = !asking;
+    $(asking ? 'dockSlot' : 'homeSlot').append($('composer'));
+  }
+  $('newBtn').onclick = () => {
+    feed.textContent = '';
+    setMode(false);
+    history.replaceState(null, '', location.pathname);
+    scrollTo(0, 0);
+    $('queryInput').focus();
+  };
+
+  const pagesOf = r => r.printed_pages || [];
+  const block = (label, text, cls = '') => text ? `<p class="part">${label}</p><p class="words ${cls}">${esc(text)}</p>` : '';
+  const whole = r => block('Verse', r.verse_text, 'verse') + block('Book commentary', r.commentary);
+
+  function leaf(r, id) {
+    const pages = pagesOf(r);
+    const full = (r.verse_text || '').length + (r.commentary || '').length;
+    // Long records open on the part that matched the question.
+    const partial = r.passage && full > r.passage.length + 40;
+    const meanings = Object.entries(r.glossary || {}).slice(0, 8);
+    return `<article class="leaf" id="${id}" tabindex="-1">
+      <p class="folio"><span>${pages.length ? 'page' : 'no page'}</span><b>${esc(pages[0] ?? '–')}</b>${pages.length > 1 ? `<span>also ${esc(pages.slice(1, 5).join(', '))}</span>` : ''}</p>
       <div>
-        <h1>Tattva — सन्तमत ग्रन्थ संवाद एवं शोध</h1>
-        <small id="subStatus">Grounded Scripture RAG · Zero-Hallucination Citations</small>
-      </div>
-    </div>
-    <div class="hdr-actions">
-      <span class="pill-stat" id="stats">Loading index...</span>
-      <button class="icon-btn" onclick="openGlossary()">शब्दार्थ Glossary</button>
-      <button class="icon-btn" onclick="toggleTheme()" id="themeBtn">Parchment Mode</button>
-      <button class="icon-btn" onclick="clearChat()">Clear</button>
-    </div>
-  </header>
-
-  <div class="layout">
-    <div class="filters-bar">
-      <select id="bookFilter"><option value="">All Books (Primary Editions)</option></select>
-      <select id="commFilter"><option value="">All Authors / Commentators</option></select>
-      <select id="topK">
-        <option value="4">Top 4</option>
-        <option value="6" selected>Top 6</option>
-        <option value="10">Top 10</option>
-      </select>
-      <label class="toggle"><input type="checkbox" id="useLlm" checked /> Local AI</label>
-    </div>
-
-    <div id="chatFeed">
-      <div class="welcome" id="welcomeBox">
-        <h2>Ask in Hindi, English, or Hinglish</h2>
-        <p>Every answer separates <strong>[AI Explanation]</strong> from verbatim <strong>[Verse]</strong> and <strong>[Book Commentary]</strong> anchored to printed page numbers.</p>
-        <div class="chips">
-          <button class="chip" onclick="askSample('नादानुसंधान क्या है?')">नादानुसंधान क्या है?</button>
-          <button class="chip" onclick="askSample('ईश्वर का स्वरूप क्या है?')">ईश्वर का स्वरूप क्या है?</button>
-          <button class="chip" onclick="askSample('dhyan aur bindu dhyan ki vidhi')">dhyan aur bindu dhyan ki vidhi</button>
-          <button class="chip" onclick="askSample('What is Surat Shabd Yoga in Moksha Darshan?')">Surat Shabd Yoga (English)</button>
+        <h3>${esc(r.book_title)}</h3>
+        <p class="who">${esc(r.commentator)}</p>
+        ${partial ? `<div class="short"><p class="part">Matching part</p><p class="words">${esc(r.passage)}</p></div><div class="long" hidden>${whole(r)}</div>` : whole(r)}
+        ${meanings.length ? `<p class="part">शब्दार्थ</p><dl class="meanings">${meanings.map(([k, v]) => `<div><dt>${esc(k)}</dt>: <dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}
+        <div class="actions">
+          ${partial ? '<button type="button" class="link" data-expand aria-expanded="false">Read the whole passage</button>' : ''}
+          <button type="button" class="link" data-context="${esc(r.record_id)}">Passages before and after</button>
         </div>
       </div>
-    </div>
+    </article>`;
+  }
 
-    <div class="composer">
-      <input id="queryInput" type="text" placeholder="Ask a question or search a verse, term, or hymn..." />
-      <button class="primary" id="askBtn" onclick="runQuery()">Ask</button>
-    </div>
-  </div>
-
-  <div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this) closeModal()">
-    <div class="modal">
-      <div class="modal-hdr">
-        <strong id="modalTitle">Context</strong>
-        <button class="icon-btn" onclick="closeModal()">Close</button>
-      </div>
-      <div class="modal-body" id="modalBody"></div>
-    </div>
-  </div>
-
-  <script>
-    const chatFeed = document.getElementById('chatFeed');
-    let msgCounter = 0;
-
-    function esc(s) {
-      return (s || '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  function render(turn, data, turnNo, askedAi) {
+    const cites = data.citations || [];
+    const main = turn.querySelector('.main');
+    if (data.refused || !cites.length) {
+      main.innerHTML = `<p class="notice">Nothing in these books matched. Try a Hindi word for the idea, or choose all books and all authors.</p>`;
+      return;
     }
-
-    function applyTheme(t) {
-      document.documentElement.setAttribute('data-theme', t);
-      localStorage.setItem('tattva_theme', t);
-      document.getElementById('themeBtn').textContent = t === 'dark' ? 'Parchment Mode' : 'Dark Mode';
-    }
-    function toggleTheme() {
-      const cur = document.documentElement.getAttribute('data-theme');
-      applyTheme(cur === 'dark' ? 'parchment' : 'dark');
-    }
-    applyTheme(localStorage.getItem('tattva_theme') || 'dark');
-
-    async function loadInit() {
-      const [fRes, hRes] = await Promise.all([fetch('/api/filters'), fetch('/api/health')]);
-      const filters = await fRes.json();
-      const health = await hRes.json();
-      document.getElementById('stats').textContent = `${health.total_records} passages · ${health.glossary_terms} terms`;
-      if (health.tunnel_url) {
-        document.getElementById('subStatus').textContent = `Tunnel: ${health.tunnel_url}`;
-      }
-      const bf = document.getElementById('bookFilter');
-      filters.books.forEach(b => {
-        const o = document.createElement('option');
-        o.value = b.book_id; o.textContent = b.book_title; bf.appendChild(o);
-      });
-      const cf = document.getElementById('commFilter');
-      filters.commentators.forEach(c => {
-        const o = document.createElement('option');
-        o.value = c; o.textContent = c; cf.appendChild(o);
-      });
-    }
-
-    function askSample(text) {
-      document.getElementById('queryInput').value = text;
-      runQuery();
-    }
-
-    function clearChat() {
-      chatFeed.querySelectorAll('.msg-user, .msg-assistant').forEach(el => el.remove());
-      document.getElementById('welcomeBox').style.display = 'block';
-    }
-
-    function jumpToCard(domId) {
-      const el = document.getElementById(domId);
-      if (!el) return;
-      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      el.classList.add('highlight');
-      setTimeout(() => el.classList.remove('highlight'), 1800);
-    }
-
-    async function showContext(recordId) {
-      document.getElementById('modalTitle').textContent = `Surrounding Context · ${recordId}`;
-      const body = document.getElementById('modalBody');
-      body.innerHTML = 'Loading adjacent passages...';
-      document.getElementById('modalBackdrop').classList.add('open');
-      const res = await fetch(`/api/context/${encodeURIComponent(recordId)}?window=2`);
-      const data = await res.json();
-      body.innerHTML = (data.neighbors || []).map(n => {
-        const isTarget = n.record_id === data.target_id;
-        const pages = (n.printed_pages || []).join(', ');
-        return `<div class="card ${isTarget ? 'highlight' : ''}">
-          <div class="cite-hdr"><strong>${esc(n.book_title)}</strong><span>pp. ${esc(pages)} · <code>${esc(n.record_id)}</code></span></div>
-          ${n.verse_text ? `<div class="verse-box">${esc(n.verse_text)}</div>` : ''}
-          ${n.commentary ? `<div class="comm-box">${esc(n.commentary)}</div>` : ''}
-        </div>`;
-      }).join('');
-    }
-
-    async function openGlossary() {
-      document.getElementById('modalTitle').textContent = 'शब्दार्थ (Glossary Lexicon)';
-      const body = document.getElementById('modalBody');
-      body.innerHTML = `
-        <div style="display:flex;gap:8px;">
-          <input id="glossQuery" type="text" placeholder="Type Hindi word (e.g. सुरत, शब्द, जप)..." style="flex:1;" />
-          <button class="primary" onclick="searchGlossary()">Lookup</button>
-        </div>
-        <div id="glossResults" style="margin-top:8px;font-size:0.9rem;color:var(--muted);">Enter a term to view meanings extracted from the books.</div>
-      `;
-      document.getElementById('modalBackdrop').classList.add('open');
-    }
-
-    async function searchGlossary() {
-      const q = document.getElementById('glossQuery').value.trim();
-      if (!q) return;
-      const res = await fetch(`/api/glossary?q=${encodeURIComponent(q)}`);
-      const items = await res.json();
-      const box = document.getElementById('glossResults');
-      box.innerHTML = items.length
-        ? items.map(i => `<div class="card"><strong>${esc(i.term)}</strong>: ${esc((i.meanings || []).join(' ; '))}</div>`).join('')
-        : 'No matching glossary entries found.';
-    }
-
-    function closeModal() {
-      document.getElementById('modalBackdrop').classList.remove('open');
-    }
-
-    async function runQuery() {
-      const input = document.getElementById('queryInput');
-      const q = input.value.trim();
-      if (!q) return;
-      document.getElementById('welcomeBox').style.display = 'none';
-
-      const uBubble = document.createElement('div');
-      uBubble.className = 'msg-user';
-      uBubble.textContent = q;
-      chatFeed.appendChild(uBubble);
-      input.value = '';
-
-      const aWrap = document.createElement('div');
-      aWrap.className = 'msg-assistant';
-      aWrap.innerHTML = '<div class="card">Searching scripture index...</div>';
-      chatFeed.appendChild(aWrap);
-      chatFeed.scrollTop = chatFeed.scrollHeight;
-
-      const btn = document.getElementById('askBtn');
-      btn.disabled = true;
-
-      try {
-        const res = await fetch('/api/query', {
-          method: 'POST',
-          headers: {'Content-Type': 'application/json'},
-          body: JSON.stringify({
-            query: q,
-            top_k: parseInt(document.getElementById('topK').value, 10),
-            use_llm: document.getElementById('useLlm').checked,
-            book_id: document.getElementById('bookFilter').value || null,
-            commentator: document.getElementById('commFilter').value || null,
-          })
-        });
-        const data = await res.json();
-        const turnId = ++msgCounter;
-        let html = '';
-
-        if (data.ai_explanation) {
-          const pills = (data.citations || []).map(c =>
-            `<span class="cite-pill" onclick="jumpToCard('card_${turnId}_${esc(c.record_id)}')">${esc(c.book_title)} · pp. ${esc((c.printed_pages||[]).slice(0,3).join(','))}</span>`
-          ).join('');
-          html += `<div class="card ai-card">
-            <span class="badge badge-ai">[AI Explanation]</span>
-            <div>${esc(data.ai_explanation)}</div>
-            ${pills ? `<div class="cite-pills">${pills}</div>` : ''}
-          </div>`;
-        }
-
-        (data.citations || []).forEach(c => {
-          const pages = (c.printed_pages || []).slice(0, 5).join(', ');
-          const glossEntries = Object.entries(c.glossary || {}).slice(0, 8);
-          html += `<div class="card" id="card_${turnId}_${esc(c.record_id)}">
-            <div class="cite-hdr">
-              <div><strong>${esc(c.book_title)}</strong> · ${esc(c.commentator)}</div>
-              <div>pp. ${esc(pages)} · <code>${esc(c.record_id)}</code></div>
-            </div>
-            ${c.verse_text ? `<span class="badge badge-verse">[Verse]</span><div class="verse-box">${esc(c.verse_text)}</div>` : ''}
-            ${glossEntries.length ? `<div class="gloss-row">${glossEntries.map(([k,v]) => `<span class="gloss-chip"><strong>${esc(k)}</strong>: ${esc(v)}</span>`).join('')}</div>` : ''}
-            ${c.commentary ? `<span class="badge badge-comm">[Book Commentary]</span><div class="comm-box">${esc(c.commentary)}</div>` : ''}
-            <div class="card-footer">
-              <span>Source: ${esc(c.source_file)}</span>
-              <button class="icon-btn" onclick="showContext('${esc(c.record_id)}')">Read Surrounding Context</button>
-            </div>
-          </div>`;
-        });
-
-        aWrap.innerHTML = html || '<div class="card">No matching records found. Try Hindi keywords or a broader term.</div>';
-        chatFeed.scrollTop = chatFeed.scrollHeight;
-      } finally {
-        btn.disabled = false;
-      }
-    }
-
-    document.getElementById('queryInput').addEventListener('keydown', e => {
-      if (e.key === 'Enter') runQuery();
+    const ids = cites.map((_, i) => `leaf-${turnNo}-${i}`);
+    // "[2]" in the explanation names the second passage the model was given: link it to that page.
+    const leafOf = new Map(cites.map((r, i) => [r.record_id, [ids[i], pagesOf(r)[0]]]));
+    const marked = text => esc(text).replace(/\[(\d{1,2})\]/g, (all, n) => {
+      const hit = leafOf.get((data.sources || [])[n - 1]);
+      return hit ? `<button type="button" class="ref" data-jump="${hit[0]}" aria-label="Go to page ${esc(hit[1] ?? '')}">p. ${esc(hit[1] ?? '–')}</button>` : '';
     });
-    loadInit();
-  </script>
+    let answer = '';
+    if (data.llm_offline) {
+      answer = `<p class="notice">The local AI is not running, so there is no explanation. The book passages below are complete.</p>`;
+    } else if (askedAi && data.ai_explanation) {
+      answer = `<section class="answer"><h2>AI explanation</h2><p class="by">Written by a computer model. Check it against the book passages below.</p><p class="text">${marked(data.ai_explanation)}</p></section>`;
+    }
+    main.innerHTML = answer + cites.map((r, i) => leaf(r, ids[i])).join('');
+    turn.querySelector('.index').innerHTML = `<h2>Pages found</h2>` + cites.map((r, i) =>
+      `<button type="button" data-jump="${ids[i]}"><b>${esc(pagesOf(r)[0] ?? '–')}</b><span>${esc(r.book_title)}<small>${esc(r.commentator)}</small></span></button>`
+    ).join('');
+    const books = new Set(cites.map(r => r.book_id)).size;
+    turn.querySelector('.scope').textContent += `, ${cites.length} passages from ${books} ${books === 1 ? 'book' : 'books'}`;
+  }
+
+  async function ask(text) {
+    const q = text.trim();
+    if (!q || $('askBtn').disabled) return;
+    const body = {
+      query: q,
+      top_k: Number($('topK').value),
+      use_llm: $('useLlm').checked,
+      book_id: $('bookFilter').value || null,
+      commentator: $('commFilter').value || null,
+    };
+    const scope = [body.book_id && $('bookFilter').selectedOptions[0].text, body.commentator].filter(Boolean).join(', ') || 'All books';
+
+    // The newest question is the screen's h1.
+    for (const old of feed.querySelectorAll('h1.question')) {
+      const h2 = document.createElement('h2');
+      h2.className = 'question';
+      h2.textContent = old.textContent;
+      old.replaceWith(h2);
+    }
+    const turn = document.createElement('section');
+    turn.className = 'turn column';
+    turn.innerHTML = `<h1 class="question">${esc(q)}</h1><p class="scope">${esc(scope)}</p>
+      <div class="split"><div class="main"></div><nav class="index" aria-label="Pages found"></nav></div>`;
+    setMode(true);
+    feed.append(turn);
+    $('queryInput').value = '';
+    history.replaceState(null, '', '?q=' + encodeURIComponent(q));
+
+    const main = turn.querySelector('.main'), turnNo = ++turns;
+    const load = async () => {
+      main.innerHTML = `<div class="leaf" aria-label="Searching the books"><div></div><div><div class="bone" style="width:40%"></div><div class="bone"></div><div class="bone"></div><div class="bone" style="width:70%"></div></div></div>`;
+      $('askBtn').disabled = true;
+      try {
+        const data = await getJSON('/api/query', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+        render(turn, data, turnNo, body.use_llm);
+      } catch {
+        main.innerHTML = `<p class="notice">The search did not reach the library server. <button type="button" class="link" data-retry>Try again</button> <button type="button" class="link" data-server>Connect a server</button></p>`;
+        main.querySelector('[data-retry]').onclick = load;
+        main.querySelector('[data-server]').onclick = openServer;
+      } finally {
+        $('askBtn').disabled = false;
+      }
+    };
+    turn.scrollIntoView();
+    await load();
+  }
+
+  $('composer').onsubmit = e => { e.preventDefault(); ask($('queryInput').value); };
+
+  const LOCAL = ['localhost', '127.0.0.1'];
+  function openServer() {
+    const here = location.origin === 'null' ? 'this page' : location.origin;
+    openDialog('Tattva server', `<form id="serverForm" class="composer">
+        <label for="serverUrl">Server address</label>
+        <div class="ask"><input id="serverUrl" type="url" value="${esc(API)}" placeholder="https://your-name.trycloudflare.com" autocomplete="off" spellcheck="false">
+        <button class="btn primary">Connect</button></div>
+        <p id="serverMsg" class="notice" hidden></p>
+      </form>
+      <p>Leave it empty to use the server that opened this page. A server on your computer is <code>http://127.0.0.1:8811</code>.</p>
+      <p>The server must allow this page. Start it with:</p>
+      <pre><code>TATTVA_CORS_ORIGINS=${esc(here)} .venv/bin/python -m server.stdlib_server</code></pre>`);
+    $('serverUrl').focus();
+    $('serverForm').onsubmit = async e => {
+      e.preventDefault();
+      const msg = $('serverMsg'), say = text => { msg.textContent = text; msg.hidden = false; };
+      const raw = $('serverUrl').value.trim();
+      let base = '';
+      if (raw) {
+        try { base = new URL(raw).origin; } catch { return say('That is not a web address. It should start with https:// or http://.'); }
+        if (!/^https?:\/\//.test(base)) return say('The address must start with https:// or http://.');
+        if (location.protocol === 'https:' && base.startsWith('http:') && !LOCAL.includes(new URL(base).hostname))
+          return say('This page is on https, so the browser blocks plain http servers. Use the https address of your tunnel.');
+        say('Connecting…');
+        try {
+          const health = await (await fetch(base + '/api/health')).json();
+          if (health.status !== 'ok') throw new Error();
+        } catch {
+          return say(`Could not reach ${base}. Check that the server is running and was started with the command below.`);
+        }
+      }
+      if (base) localStorage.setItem('tattva_api', base); else localStorage.removeItem('tattva_api');
+      location.reload();
+    };
+  }
+  $('serverBtn').onclick = openServer;
+
+  function openDialog(title, html) {
+    $('dlgTitle').textContent = title;
+    dlgBody.innerHTML = html;
+    if (!dialog.open) dialog.showModal();
+  }
+  $('dlgClose').onclick = () => dialog.close();
+  dialog.onclick = e => { if (e.target === dialog) dialog.close(); };
+
+  async function showContext(recordId) {
+    openDialog('Passages before and after', '<div class="bone"></div><div class="bone"></div>');
+    try {
+      const data = await getJSON(`/api/context/${encodeURIComponent(recordId)}?window=2`);
+      dlgBody.innerHTML = data.neighbors.map(n => `<article class="leaf" ${n.record_id === data.target_id ? 'data-target' : ''}>
+        <p class="folio"><span>page</span><b>${esc(pagesOf(n)[0] ?? '–')}</b></p>
+        <div><h3>${esc(n.book_title)}</h3><p class="who">${esc(n.commentator)}</p>${whole(n)}</div></article>`).join('');
+      const target = dlgBody.querySelector('[data-target]');
+      if (target) { target.classList.add('lit'); target.scrollIntoView({block: 'start'}); }
+    } catch {
+      dlgBody.innerHTML = '<p class="notice">Could not load these passages. Close this and try again.</p>';
+    }
+  }
+
+  $('glossBtn').onclick = () => {
+    openDialog('शब्दार्थ glossary', `<form class="ask" id="glossForm"><input id="glossQuery" aria-label="Hindi word" placeholder="सुरत, शब्द, जप" autocomplete="off"><button class="btn primary">Look up</button></form><div id="glossResults"><p class="notice">Type a Hindi word to see the meanings given in the books.</p></div>`);
+    $('glossQuery').focus();
+    $('glossForm').onsubmit = async e => {
+      e.preventDefault();
+      const q = $('glossQuery').value.trim();
+      if (!q) return;
+      const box = $('glossResults');
+      try {
+        const items = await getJSON(`/api/glossary?q=${encodeURIComponent(q)}`);
+        box.innerHTML = items.length
+          ? items.map(i => `<p class="term"><b>${esc(i.term)}</b><br>${esc((i.meanings || []).join('; '))}</p>`).join('')
+          : `<p class="notice">The books give no meaning for “${esc(q)}”. Try a shorter form of the word.</p>`;
+      } catch {
+        box.innerHTML = '<p class="notice">Could not reach the glossary. Try again.</p>';
+      }
+    };
+  };
+
+  feed.onclick = e => {
+    const button = e.target.closest('button');
+    if (!button) return;
+    if (button.dataset.context) showContext(button.dataset.context);
+    if (button.dataset.jump) {
+      const target = $(button.dataset.jump);
+      feed.querySelectorAll('.lit').forEach(el => el.classList.remove('lit'));
+      target.classList.add('lit');
+      target.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+      target.focus({preventScroll: true});
+    }
+    if ('expand' in button.dataset) {
+      const article = button.closest('.leaf');
+      const open = button.getAttribute('aria-expanded') !== 'true';
+      article.querySelector('.short').hidden = open;
+      article.querySelector('.long').hidden = !open;
+      button.setAttribute('aria-expanded', String(open));
+      button.textContent = open ? 'Show only the matching part' : 'Read the whole passage';
+    }
+  };
+
+  loadLibrary().then(() => {
+    const q = new URLSearchParams(location.search).get('q');
+    if (q) ask(q);
+  });
+</script>
 </body>
 </html>
