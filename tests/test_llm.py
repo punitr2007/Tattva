@@ -95,6 +95,13 @@ class CallTest(unittest.TestCase):
             s.call_llm_synthesis("प्रश्न", HITS)
         self.assertEqual(FakeModel.seen["max_tokens"], 321)
 
+    def test_reasoning_effort_is_sent_only_when_set(self):
+        s.call_llm_synthesis("प्रश्न", HITS)
+        self.assertNotIn("reasoning_effort", FakeModel.seen)
+        with mock.patch.object(s, "LLM_REASONING", "none"):
+            s.call_llm_synthesis("प्रश्न", HITS)
+        self.assertEqual(FakeModel.seen["reasoning_effort"], "none")
+
     def test_slow_model_is_reported_as_offline_not_hung(self):
         FakeModel.delay = 1.5
         with mock.patch.object(s, "LLM_TIMEOUT", 0.3):

@@ -399,6 +399,8 @@ def attach_passages(query: str, hits: List[Dict]) -> None:
 
 LLM_TIMEOUT = float(os.environ.get("TATTVA_LLM_TIMEOUT", "180"))
 LLM_MAX_TOKENS = int(os.environ.get("TATTVA_LLM_MAX_TOKENS", "700"))
+# "none" for models that think by default (sarvam-105b): thinking uses up the token limit.
+LLM_REASONING = os.environ.get("TATTVA_LLM_REASONING", "")
 # Hindi costs about one token per character and a half, so the model gets fewer,
 # shorter passages than the screen shows: the screen still shows the full matching part.
 LLM_PASSAGES = int(os.environ.get("TATTVA_LLM_PASSAGES", "4"))
@@ -457,6 +459,7 @@ def call_llm_synthesis(query: str, hits: List[Dict]) -> Dict:
         "temperature": 0.1,
         "max_tokens": LLM_MAX_TOKENS,
         "messages": messages,
+        **({"reasoning_effort": LLM_REASONING} if LLM_REASONING else {}),
     }).encode("utf-8")
     req = urllib.request.Request(
         f"{LLM_BASE_URL.rstrip('/')}/chat/completions",

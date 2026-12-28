@@ -166,9 +166,20 @@ cd ~/tattva
 
 ## AI explanation (optional)
 
-The explanation is written by a local model through any OpenAI-style endpoint (LM Studio, llama.cpp). The model gets the best four passages, cut to 700 characters each and numbered, and must cite them as `[1]`, `[2]`; the screen turns each mark into a link to that page. Settings (environment variables): `TATTVA_LLM_URL`, `TATTVA_LLM_MODEL`, `TATTVA_LLM_TIMEOUT` (180 s), `TATTVA_LLM_MAX_TOKENS` (700), `TATTVA_LLM_PASSAGES` (4), `TATTVA_LLM_CHARS` (700).
+The explanation is written by a local model through any OpenAI-style endpoint (LM Studio, llama.cpp). The model gets the best four passages, cut to 700 characters each and numbered, and must cite them as `[1]`, `[2]`; the screen turns each mark into a link to that page. Settings (environment variables): `TATTVA_LLM_URL`, `TATTVA_LLM_MODEL`, `TATTVA_LLM_TIMEOUT` (180 s), `TATTVA_LLM_MAX_TOKENS` (700), `TATTVA_LLM_PASSAGES` (4), `TATTVA_LLM_CHARS` (700), `TATTVA_LLM_REASONING` (unset; `none` turns thinking off).
 
 Compare models on your own machine with `python scripts/eval_llm.py --models <id> ... --url http://127.0.0.1:1234/v1`. On a laptop with a 4 GB GPU and six dev questions: `qwen/qwen3-4b-2507` answered 6 of 6 in 20 s on average, every answer cited a passage, none quoted words missing from the passages. `google/gemma-4-e4b` took 51 s and left 4 of 6 empty. `qwen/qwen3.5-9b` took about 90 s and spent its token limit on hidden thinking, so it returned nothing. Even the best of them is a small model: it can repeat itself, answer an English question in Hindi, or over-state a passage, which is why the screen labels its text and puts the book passages next to it.
+
+**With [Sarvam AI](https://docs.sarvam.ai)** the explanation comes from `sarvam-105b`, a model trained on Indian languages. Put these in `.env`:
+
+```bash
+TATTVA_LLM_URL=https://api.sarvam.ai/v2
+TATTVA_LLM_KEY=<your Sarvam key>
+TATTVA_LLM_MODEL=sarvam-105b
+TATTVA_LLM_REASONING=none
+```
+
+On the same six questions it answered 6 of 6 in 0.6 s on average, every answer with a page reference. Without `TATTVA_LLM_REASONING=none` the model spends the whole token limit on thinking and returns nothing. With thinking on and `TATTVA_LLM_MAX_TOKENS=4000` it took 6.4 s, cited pages in 3 of 6, and more often said that the passages do not hold the answer. Unlike a local model, this sends the question and the passages to Sarvam's servers. `scripts/sarvam_test.py` (needs `pip install sarvamai` and `SARVAM_API_KEY`) checks that a key works.
 
 To use the laptop's model from the phone over USB: `adb reverse tcp:1234 tcp:1234`, and start the phone's server with `TATTVA_LLM_URL=http://127.0.0.1:1234/v1`.
 
