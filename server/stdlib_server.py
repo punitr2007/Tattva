@@ -9,6 +9,7 @@ with ~20 MB RAM footprint and zero pip dependencies.
 import json
 import os
 import re
+import shutil
 import sqlite3
 import struct
 import urllib.parse
@@ -17,7 +18,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Dict, List, Optional
 
-from server import chunking, translit
+from server import chunking, sarvam, translit
 
 try:
     import numpy as np  # Optional fast path on Termux (`pkg install python-numpy`)
@@ -440,7 +441,9 @@ def parse_answer(content: str, used: List[Dict]):
     for n in (int(m) for m in re.findall(r"\[(\d{1,2})\]", text)):
         if 1 <= n <= len(used) and used[n - 1]["record_id"] not in cited:
             cited.append(used[n - 1]["record_id"])
-    return text, cited
+    # Some models repeat every mark in a row at the end.
+    body = re.sub(r"\n\s*(\[\d{1,2}\][\s,]*)+$", "", text)
+    return (body if "[" in body else text), cited
 
 
 def call_llm_synthesis(query: str, hits: List[Dict]) -> Dict:
@@ -479,16 +482,22 @@ def call_llm_synthesis(query: str, hits: List[Dict]) -> Dict:
     return {"explanation": text, "cited_ids": cited, "sources": sources}
 
 
+def allowed_origin(headers) -> Optional[str]:
+    origin = headers.get("Origin", "").rstrip("/")
+    return origin if origin and ("*" in CORS_ORIGINS or origin in CORS_ORIGINS) else None
+
+
+def from_other_website(headers) -> bool:
+    """True when a page we do not know embeds an address here, which could spend Sarvam credits."""
+    return headers.get("Sec-Fetch-Site") == "cross-site" and not allowed_origin(headers)
+
+
 class TattvaHandler(BaseHTTPRequestHandler):
     def log_message(self, format, *args):
-        print(f"[HTTP] {self.address_string()} - {format % args}")
-
-    def allowed_origin(self) -> Optional[str]:
-        origin = self.headers.get("Origin", "").rstrip("/")
-        return origin if origin and ("*" in CORS_ORIGINS or origin in CORS_ORIGINS) else None
+        print(f"[HTTP] {self.address_string()} - {(format % args)[:200]}")
 
     def send_cors(self):
-        origin = self.allowed_origin()
+        origin = allowed_origin(self.headers)
         if origin:
             self.send_header("Access-Control-Allow-Origin", origin)
             self.send_header("Vary", "Origin")
@@ -496,7 +505,7 @@ class TattvaHandler(BaseHTTPRequestHandler):
     def do_OPTIONS(self):
         """Answer a browser's permission check before it sends a cross-site POST."""
         self.send_response(204)
-        if self.allowed_origin():
+        if allowed_origin(self.headers):
             self.send_cors()
             self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
             self.send_header("Access-Control-Allow-Headers", "Content-Type")
@@ -570,6 +579,7 @@ class TattvaHandler(BaseHTTPRequestHandler):
                 ),
                 "llm_url": LLM_BASE_URL,
                 "tunnel_url": t_url,
+                "voice": sarvam.ready(),
             })
         elif path == "/api/filters":
             conn = get_conn()
@@ -597,6 +607,25 @@ class TattvaHandler(BaseHTTPRequestHandler):
                 self.send_json({"target_id": rid, "neighbors": [row_to_dict(r) for r in rows]})
             finally:
                 conn.close()
+        elif path == "/api/speak":
+            if from_other_website(self.headers):
+                self.send_json({"detail": "This website may not use the voice of this server."}, 403)
+                return
+            try:
+                audio = sarvam.speak(qs.get("text", [""])[0])
+            except sarvam.SpeechError as exc:
+                self.send_json({"detail": exc.detail}, exc.status)
+                return
+            self.send_response(200)
+            self.send_header("Content-Type", "audio/mpeg")
+            self.send_header("Cache-Control", "private, max-age=3600")
+            self.send_cors()
+            self.end_headers()
+            with audio:
+                try:
+                    shutil.copyfileobj(audio, self.wfile, 8192)
+                except ConnectionError:
+                    pass  # the listener pressed Stop
         elif path == "/api/glossary":
             q = (qs.get("q", [""])[0]).strip()
             conn = get_conn()
@@ -609,10 +638,18 @@ class TattvaHandler(BaseHTTPRequestHandler):
             self.send_json({"detail": "Not found"}, 404)
 
     def do_POST(self):
+        length = int(self.headers.get("Content-Length", "0"))
+        if self.path == "/api/listen":
+            try:
+                # One byte over the limit is enough for transcribe() to refuse it.
+                audio = self.rfile.read(min(length, sarvam.MAX_AUDIO + 1))
+                self.send_json({"text": sarvam.transcribe(audio, self.headers.get("Content-Type", ""))})
+            except sarvam.SpeechError as exc:
+                self.send_json({"detail": exc.detail}, exc.status)
+            return
         if self.path != "/api/query":
             self.send_json({"detail": "Not found"}, 404)
             return
-        length = int(self.headers.get("Content-Length", "0"))
         req = json.loads(self.rfile.read(length).decode("utf-8"))
         top_k = int(req.get("top_k", 5))
         hits = retrieve(

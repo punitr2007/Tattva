@@ -183,6 +183,16 @@ On the same six questions it answered 6 of 6 in 0.6 s on average, every answer w
 
 To use the laptop's model from the phone over USB: `adb reverse tcp:1234 tcp:1234`, and start the phone's server with `TATTVA_LLM_URL=http://127.0.0.1:1234/v1`.
 
+## Voice (optional)
+
+Ask by speaking and have the answer or any passage read aloud, through [Sarvam AI](https://docs.sarvam.ai). Put `SARVAM_API_KEY` in `.env` and restart the server; the microphone and **Listen** buttons then appear. Without a key nothing changes.
+
+- **Hearing:** `saaras:v4` writes down questions of up to 30 seconds. Tattva sends 38 Santmat terms along as hints. In a test of eight spoken questions these corrected three, for example `दृष्टियों` to `दृष्टियोग`; an occasional term is still split (`नाद अनुसंधान`).
+- **Reading:** `bulbul:v4-flash` with a Hindi devotional voice. Sound starts in under a second because the server passes it on as it arrives. Reference marks and verse numbers are left out.
+- **A question asked aloud is answered aloud.**
+
+The browser gives the microphone only to `https://` pages and to `127.0.0.1`. Recordings and the text being read go to Sarvam's servers. Anyone who can open your server can use its Sarvam credits, so share a tunnel address only with people you trust. The code is in [`server/sarvam.py`](server/sarvam.py).
+
 ## Screen on GitHub Pages (optional)
 
 GitHub Pages can only host static files, so it hosts the **screen** and never the books. The page asks for the address of your own Tattva server (for example the Cloudflare tunnel URL of the Mi A2) and talks to it from the browser.

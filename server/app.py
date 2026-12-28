@@ -14,12 +14,13 @@ import urllib.request
 from pathlib import Path
 from typing import Dict, List, Optional
 
-from fastapi import FastAPI, HTTPException
-from fastapi.responses import FileResponse
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import FileResponse, StreamingResponse
+from fastapi.concurrency import run_in_threadpool
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from server import stdlib_server, translit
+from server import sarvam, stdlib_server, translit
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -243,6 +244,7 @@ def health():
         "glossary_terms": gloss,
         "llm_url": LLM_BASE_URL,
         "tunnel_url": tunnel_url,
+        "voice": sarvam.ready(),
     }
 
 
@@ -314,6 +316,37 @@ def lookup_glossary(q: str):
         ]
     finally:
         conn.close()
+
+
+@app.post("/api/listen")
+async def listen(request: Request):
+    audio = b""
+    async for part in request.stream():
+        audio += part
+        if len(audio) > sarvam.MAX_AUDIO:
+            break
+    try:
+        text = await run_in_threadpool(sarvam.transcribe, audio, request.headers.get("content-type", ""))
+    except sarvam.SpeechError as exc:
+        raise HTTPException(exc.status, exc.detail)
+    return {"text": text}
+
+
+@app.get("/api/speak")
+def speak(request: Request, text: str = ""):
+    if stdlib_server.from_other_website(request.headers):
+        raise HTTPException(403, "This website may not use the voice of this server.")
+    try:
+        audio = sarvam.speak(text)
+    except sarvam.SpeechError as exc:
+        raise HTTPException(exc.status, exc.detail)
+
+    def stream():
+        with audio:
+            while data := audio.read(8192):
+                yield data
+
+    return StreamingResponse(stream(), media_type="audio/mpeg", headers={"Cache-Control": "private, max-age=3600"})
 
 
 @app.post("/api/query")

@@ -49,6 +49,12 @@ class AnswerTest(unittest.TestCase):
         text, _ = s.parse_answer("<think>hidden plan</think>\nउत्तर [2]", HITS)
         self.assertEqual(text, "उत्तर [2]")
 
+    def test_repeated_marks_at_the_end_are_dropped(self):
+        self.assertEqual(s.parse_answer("एक [1]। दो [2]।\n\n[1] [2] [3]", HITS), ("एक [1]। दो [2]।", ["a", "b", "c"]))
+
+    def test_marks_at_the_end_stay_when_they_are_the_only_ones(self):
+        self.assertEqual(s.parse_answer("एक बात।\n[1][2]", HITS)[0], "एक बात।\n[1][2]")
+
     def test_numbers_outside_the_passages_given_are_ignored(self):
         _, cited = s.parse_answer("[1] [2] [3]", HITS[:2])
         self.assertEqual(cited, ["a", "b"])

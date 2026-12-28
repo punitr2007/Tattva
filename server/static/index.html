@@ -103,6 +103,11 @@
     background: var(--surface); border: 1px solid var(--control); border-radius: 6px;
   }
   .ask .btn { height: 48px; padding: 0 22px; }
+  body:not(.voice) .voice-only { display: none; }
+  .ask .mic { display: grid; place-items: center; width: 48px; flex: none; padding: 0; }
+  body:not(.voice) .ask .mic { display: none; }
+  .mic svg { width: 20px; height: 20px; }
+  .mic[aria-pressed="true"] { background: var(--hue); border-color: var(--hue); color: var(--surface); }
   .options { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .options select { height: 36px; max-width: 100%; padding: 0 8px; background: var(--surface); border: 1px solid var(--control); border-radius: 6px; }
   #bookFilter, #commFilter { width: 250px; }
@@ -217,8 +222,10 @@
         <form id="composer" class="composer">
           <div class="ask">
             <input id="queryInput" type="text" aria-label="Your question" placeholder="अपना प्रश्न लिखिए" enterkeyhint="search" autocomplete="off">
+            <button class="btn mic" id="micBtn" type="button" aria-label="Ask by voice" title="Ask by voice" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button>
             <button class="btn primary" id="askBtn">Ask</button>
           </div>
+          <p id="voiceMsg" class="notice" role="status" hidden></p>
           <div class="options">
             <select id="bookFilter" aria-label="Book"><option value="">All books</option></select>
             <select id="commFilter" aria-label="Author"><option value="">All authors</option></select>
@@ -298,6 +305,7 @@
   async function loadLibrary() {
     try {
       const [filters, health] = await Promise.all([getJSON('/api/filters'), getJSON('/api/health')]);
+      document.body.classList.toggle('voice', Boolean(health.voice && window.MediaRecorder));
       const n = v => Number(v).toLocaleString('en-IN');
       $('stats').textContent = `${n(filters.books.length)} books, ${n(health.total_records)} passages, ${n(health.glossary_terms)} word meanings`;
       for (const b of filters.books) $('bookFilter').add(new Option(b.book_title, b.book_id));
@@ -351,6 +359,7 @@
     $(asking ? 'dockSlot' : 'homeSlot').append($('composer'));
   }
   $('newBtn').onclick = () => {
+    stopReading();
     feed.textContent = '';
     setMode(false);
     history.replaceState(null, '', location.pathname);
@@ -376,6 +385,7 @@
         ${partial ? `<div class="short"><p class="part">Matching part</p><p class="words">${esc(r.passage)}</p></div><div class="long" hidden>${whole(r)}</div>` : whole(r)}
         ${meanings.length ? `<p class="part">शब्दार्थ</p><dl class="meanings">${meanings.map(([k, v]) => `<div><dt>${esc(k)}</dt>: <dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}
         <div class="actions">
+          <button type="button" class="link voice-only" data-listen>Listen</button>
           ${partial ? '<button type="button" class="link" data-expand aria-expanded="false">Read the whole passage</button>' : ''}
           <button type="button" class="link" data-context="${esc(r.record_id)}">Passages before and after</button>
         </div>
@@ -401,7 +411,7 @@
     if (data.llm_offline) {
       answer = `<p class="notice">The local AI is not running, so there is no explanation. The book passages below are complete.</p>`;
     } else if (askedAi && data.ai_explanation) {
-      answer = `<section class="answer"><h2>AI explanation</h2><p class="by">Written by a computer model. Check it against the book passages below.</p><p class="text">${marked(data.ai_explanation)}</p></section>`;
+      answer = `<section class="answer"><h2>AI explanation</h2><p class="by">Written by a computer model. Check it against the book passages below.</p><p class="text">${marked(data.ai_explanation)}</p><button type="button" class="link voice-only" data-listen>Listen</button></section>`;
     }
     main.innerHTML = answer + cites.map((r, i) => leaf(r, ids[i])).join('');
     turn.querySelector('.index').innerHTML = `<h2>Pages found</h2>` + cites.map((r, i) =>
@@ -411,9 +421,10 @@
     turn.querySelector('.scope').textContent += `, ${cites.length} passages from ${books} ${books === 1 ? 'book' : 'books'}`;
   }
 
-  async function ask(text) {
+  async function ask(text, spoken = false) {
     const q = text.trim();
     if (!q || $('askBtn').disabled) return;
+    stopReading();
     const body = {
       query: q,
       top_k: Number($('topK').value),
@@ -446,6 +457,7 @@
       try {
         const data = await getJSON('/api/query', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
         render(turn, data, turnNo, body.use_llm);
+        if (spoken) turn.querySelector('[data-listen]')?.click();
       } catch {
         main.innerHTML = `<p class="notice">The search did not reach the library server. <button type="button" class="link" data-retry>Try again</button> <button type="button" class="link" data-server>Connect a server</button></p>`;
         main.querySelector('[data-retry]').onclick = load;
@@ -456,6 +468,98 @@
     };
     turn.scrollIntoView();
     await load();
+  }
+
+  // Voice, through Sarvam AI on the Tattva server. A question asked aloud is answered aloud.
+  const mic = $('micBtn'), player = new Audio();
+  player.crossOrigin = 'anonymous';
+  let recorder = null, reading = null, queue = [];
+  const say = text => { $('voiceMsg').textContent = text; $('voiceMsg').hidden = !text; };
+
+  mic.onclick = async () => {
+    if (recorder) return recorder.stop();
+    stopReading();
+    mic.disabled = true;
+    let stream;
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({audio: true});
+    } catch {
+      return say('The microphone is blocked. Allow it for this page, or type the question.');
+    } finally {
+      mic.disabled = false;
+    }
+    const sound = [];
+    recorder = new MediaRecorder(stream);
+    recorder.ondataavailable = e => sound.push(e.data);
+    const limit = setTimeout(() => recorder?.stop(), 28000); // Saaras hears up to 30 seconds
+    recorder.onstop = async () => {
+      clearTimeout(limit);
+      stream.getTracks().forEach(track => track.stop());
+      const type = recorder.mimeType;
+      recorder = null;
+      mic.setAttribute('aria-pressed', 'false');
+      mic.disabled = true;
+      say('Writing down your question…');
+      try {
+        const res = await fetch(API + '/api/listen', {method: 'POST', headers: {'Content-Type': type}, body: new Blob(sound, {type})});
+        const data = await res.json();
+        if (!res.ok) return say(data.detail);
+        say('');
+        $('queryInput').value = data.text;
+        ask(data.text, true);
+      } catch {
+        say('The recording did not reach the library server. Try again, or type the question.');
+      } finally {
+        mic.disabled = false;
+      }
+    };
+    recorder.start();
+    mic.setAttribute('aria-pressed', 'true');
+    say('Listening. Press the microphone again when you finish.');
+  };
+
+  // The server reads up to 1,500 characters at a time, so long passages go in parts, cut between sentences.
+  function inParts(text) {
+    const parts = [''];
+    for (const sentence of text.match(/[^।?!.\n]{1,900}[।?!.\s]*/g) || []) {
+      if (parts.at(-1).length + sentence.length > 1000) parts.push('');
+      parts[parts.length - 1] += sentence;
+    }
+    return parts.filter(part => part.trim());
+  }
+  function stopReading() {
+    if (!reading) return;
+    reading.textContent = 'Listen';
+    reading = null;
+    queue = [];
+    player.pause();
+    player.removeAttribute('src');
+    player.load();
+  }
+  function readNext() {
+    if (!queue.length) return stopReading();
+    player.src = API + '/api/speak?text=' + encodeURIComponent(queue.shift());
+    player.play().catch(e => { if (e.name === 'NotAllowedError') stopReading(); });
+  }
+  player.onended = readNext;
+  player.onplaying = () => { if (reading) reading.textContent = 'Stop reading'; };
+  player.onerror = () => {
+    const button = reading;
+    stopReading();
+    if (button) button.textContent = 'Could not read this. Try again';
+  };
+  function toggleReading(button) {
+    if (reading === button) return stopReading();
+    stopReading();
+    const shown = [...button.closest('.leaf, .answer').querySelectorAll('.words, .text')].filter(el => !el.closest('[hidden]'));
+    queue = inParts(shown.map(el => {
+      const copy = el.cloneNode(true);
+      copy.querySelectorAll('.ref').forEach(ref => ref.remove());
+      return copy.textContent;
+    }).join('\n'));
+    reading = button;
+    button.textContent = 'Starting…';
+    readNext();
   }
 
   $('composer').onsubmit = e => { e.preventDefault(); ask($('queryInput').value); };
@@ -541,6 +645,7 @@
   feed.onclick = e => {
     const button = e.target.closest('button');
     if (!button) return;
+    if ('listen' in button.dataset) toggleReading(button);
     if (button.dataset.context) showContext(button.dataset.context);
     if (button.dataset.jump) {
       const target = $(button.dataset.jump);
