@@ -25,6 +25,8 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Configure Git object format
+        run: git config --global init.defaultObjectFormat sha256
       - uses: actions/checkout@v4
       - run: scripts/build_pages.sh
       - uses: actions/configure-pages@v5
